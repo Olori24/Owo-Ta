@@ -1,4 +1,4 @@
-# OWO TÀ — Lagos Chase (web prototype)
+# OWO TÀ: Lagos Chase (web prototype)
 
 Playable browser chase prototype added beside the existing Godot project. Nothing in the Godot project was changed.
 
@@ -54,3 +54,13 @@ Each mission switches environment, ground, fog, sky and lighting (hover/focus a 
 5. Lagos Island: high-rise canyon, marina water and boats on one side, cathedral-like tower silhouette, neon signs, dusk purple-gold light.
 
 All props are procedural; no real brand logos.
+
+
+## Pilot v5: characters, realistic environment and NSOS Radio
+
+This branch carries the local pilot v5 build for review. It is not deployed by this branch alone.
+
+- Characters: market crowd in Ikotun and Oshodi (trader, conductor, hawker, customer, pedestrian), checkpoint police pair, and an Oshodi danfo conductor hero with boarding passengers, route board phrases and near-miss shouts. Figures are stylised procedural people with canvas faces and role animation, not rigs or generated assets. Reduced motion keeps static poses.
+- Environment and elements: procedural canvas textures for worn asphalt, facades with balconies and laundry, rust, peeling plaster, glass reflection, zinc roofs, shopfronts, skyline layers, clouds and haze, per-district lighting and fog, zebra crossings, bus stops, manholes, poles and trees. Vehicles gain tread wheels, dirt, emissive lights, danfo chevrons and LAGOS plates with no invented number. Realism is procedural texture and material work on low-poly geometry, not photogrammetry.
+- NSOS Radio: in-car RADIO panel joins the real NSOS Radio stream at https://radio.nsos.top after a player tap or game Start, never autoplay. NSOS Radio is live online as a synchronized recorded programme cycle, online only with no FM frequency. Anchors Wale Adewale and Funmi Adebayo are original synthetic Nigerian AI voices, disclosed in the panel. Current programme is computed from the WAT schedule table. Playback ducks under police and crash sounds and respects game mute. hls.js 1.5.13 is vendored in `vendor/hls.min.js` with its Apache-2.0 licence in `vendor/hls.LICENSE.txt`, loaded only on join where native HLS is unsupported.
+- Not tested yet: phone frame rate, radio audible proof on a real phone and normal network, and Safari native HLS. Headless checks passed 94 of 94 locally, but headless rendering does not prove phone performance or radio audio.
