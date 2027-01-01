@@ -58,9 +58,21 @@ All props are procedural; no real brand logos.
 
 ## Pilot v5: characters, realistic environment and NSOS Radio
 
-This branch carries the local pilot v5 build for review. It is not deployed by this branch alone.
+Pilot v5 shipped to production in PR #17. This branch carries v6 radio and pause fixes for phone preview review only, no production deploy.
 
 - Characters: market crowd in Ikotun and Oshodi (trader, conductor, hawker, customer, pedestrian), checkpoint police pair, and an Oshodi danfo conductor hero with boarding passengers, route board phrases and near-miss shouts. Figures are stylised procedural people with canvas faces and role animation, not rigs or generated assets. Reduced motion keeps static poses.
 - Environment and elements: procedural canvas textures for worn asphalt, facades with balconies and laundry, rust, peeling plaster, glass reflection, zinc roofs, shopfronts, skyline layers, clouds and haze, per-district lighting and fog, zebra crossings, bus stops, manholes, poles and trees. Vehicles gain tread wheels, dirt, emissive lights, danfo chevrons and LAGOS plates with no invented number. Realism is procedural texture and material work on low-poly geometry, not photogrammetry.
 - NSOS Radio: in-car RADIO panel joins the real NSOS Radio stream at https://radio.nsos.top after a player tap or game Start, never autoplay. NSOS Radio is live online as a synchronized recorded programme cycle, online only with no FM frequency. Anchors Wale Adewale and Funmi Adebayo are original synthetic Nigerian AI voices, disclosed in the panel. Current programme is computed from the WAT schedule table. Playback ducks under police and crash sounds and respects game mute. hls.js 1.5.13 is vendored in `vendor/hls.min.js` with its Apache-2.0 licence in `vendor/hls.LICENSE.txt`, loaded only on join where native HLS is unsupported.
 - Not tested yet: phone frame rate, radio audible proof on a real phone and normal network, and Safari native HLS. Headless checks passed 94 of 94 locally, but headless rendering does not prove phone performance or radio audio.
+
+
+## v6 radio and pause fixes (preview only)
+
+Fixes from Oyindamola QA of live v5, for Bolaji phone playtest on the preview link. Production stays v5 until separate exact approval.
+
+- Opening the radio panel mid-run auto-pauses gameplay, police, traffic and timers. Closing resumes through a 3, 2, 1 countdown. Reduced motion resumes immediately. Desktop panel is a right side panel, mobile is a bottom sheet.
+- Radio panel z-order sits above menu, pause and game-over overlays. RADIO is clickable in every state, Close is always reachable, panel state resets on start, retry and game over.
+- Visible pause button plus P and Escape, pause overlay with Resume, Restart, Missions and Radio. Blur and tab-hide auto-pause.
+- Invisible inactive traffic no longer collides. A crash floors the police gap at a recoverable 4 m instead of an instant catch. Debug telemetry behind ?debug=1 for human phone tuning.
+- HUD hides and resets in menus, mute state is honest across button, badge and panel, free chase copy and proof-coin banking rule are clear, mouse drag steers on desktop.
+- Not tested yet: phone frame rate, radio audible proof on a real phone and normal network, Safari native HLS, police fairness in human hands. Headless desktop and mobile checks passed locally.

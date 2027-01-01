@@ -17,12 +17,12 @@
 .card h2{margin:0 0 8px;font-size:34px}.card p{line-height:1.5}.keys{font-size:13px;opacity:.9}
 button{pointer-events:auto;border:0;border-radius:999px;background:#ffc928;color:#142638;font-weight:900;padding:13px 24px;font-size:16px;cursor:pointer}
 button:active{transform:scale(.97)}
-#touch{position:fixed;left:12px;right:12px;bottom:16px;z-index:8;display:none;justify-content:space-between;pointer-events:none}
-.touchGroup{display:flex;gap:10px}.touchGroup button{width:64px;height:64px;padding:0;border-radius:50%;background:rgba(6,17,12,.72);color:#fff0d2;border:1px solid #ffc928;font-size:24px}
+#touch{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;display:none;justify-content:space-between;pointer-events:none}
+.touchGroup{display:flex;gap:10px}.touchGroup button{touch-action:none;user-select:none;-webkit-user-select:none;width:64px;height:64px;padding:0;border-radius:50%;background:rgba(6,17,12,.72);color:#fff0d2;border:1px solid #ffc928;font-size:24px}
 @media(pointer:coarse){#touch{display:flex}#title{top:82px}}
 #objective{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;text-align:center;min-width:min(520px,92vw)}
 #objective b{color:#ffc928}#objective .bar{height:8px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:6px}#objFill{height:100%;width:0;background:linear-gradient(90deg,#18b9a8,#ffc928);transition:width .25s}
-#toast{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%);z-index:9;font-size:clamp(24px,5vw,52px);font-weight:1000;color:#ffc928;text-shadow:0 4px 24px #000;opacity:0;pointer-events:none;text-align:center;transition:opacity .25s}
+#toast{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%);z-index:20;font-size:clamp(24px,5vw,52px);font-weight:1000;color:#ffc928;text-shadow:0 4px 24px #000;opacity:0;pointer-events:none;text-align:center;transition:opacity .25s}
 .missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:16px 0;text-align:left}
 .mission{border-radius:16px;padding:12px;background:linear-gradient(160deg,rgba(255,201,40,.16),rgba(24,185,168,.12));color:#fff0d2;border:1px solid rgba(255,201,40,.55);min-height:118px}
 .mission small{display:block;opacity:.85;line-height:1.35;margin-top:5px}.mission .stars{color:#ffc928;letter-spacing:2px}
@@ -44,14 +44,14 @@ button:active{transform:scale(.97)}
 /* v5 NSOS RADIO: dashboard button bottom centre, panel above it.
    Colours are the station colours: deep green, ivory, gold.
    No animated equaliser anywhere; signal bars are static. */
-#warn{left:12px;transform:none}
-#radioWrap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+#warn{left:12px;transform:none;pointer-events:none}
+#radioWrap{position:fixed;left:50%;margin-left:-48px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:10px}
 #radioBtn{pointer-events:auto;min-width:96px;min-height:48px;padding:8px 14px;border-radius:999px;background:rgba(4,18,13,.9);color:#f6f0df;border:1px solid rgba(201,162,75,.85);font-size:13px;font-weight:900;letter-spacing:.14em;display:flex;align-items:center;gap:8px;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 #radioDot{width:9px;height:9px;border-radius:50%;background:#7d857e;flex:none}
 #radioWrap[data-state="playing"] #radioDot{background:#e3b959}
 #radioWrap[data-state="connecting"] #radioDot,#radioWrap[data-state="reconnecting"] #radioDot{background:#c9a24b}
 #radioWrap[data-state="error"] #radioDot{background:#ff6b5e}
-#radioPanel{pointer-events:auto;width:min(344px,calc(100vw - 24px));max-height:calc(100dvh - 190px);overflow:auto;background:linear-gradient(165deg,rgba(4,18,13,.96),rgba(6,24,17,.94));border:1px solid rgba(201,162,75,.7);border-radius:18px;padding:14px;color:#f6f0df;box-shadow:0 22px 60px rgba(0,0,0,.55);text-align:left}
+#radioPanel{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));pointer-events:auto;width:min(344px,calc(100vw - 24px));max-height:min(72dvh,calc(100dvh - 150px));overflow:auto;background:linear-gradient(165deg,rgba(4,18,13,.96),rgba(6,24,17,.94));border:1px solid rgba(201,162,75,.7);border-radius:18px;padding:14px;color:#f6f0df;box-shadow:0 22px 60px rgba(0,0,0,.55);text-align:left}
 #radioPanel[hidden],#radioLogo[hidden],#radioTagline[hidden]{display:none!important}
 .radioHead{display:flex;align-items:center;gap:11px}
 #radioLogo{width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none;background:#f6f0df}
@@ -88,13 +88,38 @@ button:active{transform:scale(.97)}
 .radioFoot{margin-top:11px;font-size:11px;line-height:1.5;opacity:.85}
 .radioFoot a{color:#e3b959;font-weight:900;pointer-events:auto}
 #radioWrap button:focus-visible,#radioWrap a:focus-visible,#radioVolume:focus-visible{outline:3px solid #e3b959;outline-offset:2px}
-@media(max-width:379px){#radioWrap{bottom:calc(88px + env(safe-area-inset-bottom,0px))}#radioPanel{max-height:calc(100dvh - 262px)}}
+@media(max-width:640px){#radioPanel{left:12px;right:12px;width:auto;bottom:calc(148px + env(safe-area-inset-bottom,0px));max-height:52dvh}}
+@media(max-width:379px){#radioWrap{bottom:calc(88px + env(safe-area-inset-bottom,0px))}#radioPanel{bottom:calc(150px + env(safe-area-inset-bottom,0px));max-height:50dvh}}
+/* v6 pause, mute, countdown, telemetry, HUD state */
+#pauseBtn,#muteBtn{position:fixed;top:76px;z-index:25;width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;background:rgba(6,17,12,.82);color:#fff0d2;border:1px solid #ffc928;font-size:19px;display:flex;align-items:center;justify-content:center}
+#pauseBtn{right:14px}#muteBtn{right:70px}
+#pauseBtn:focus-visible,#muteBtn:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
+body[data-state="menu"] .hud,body[data-state="menu"] #objective,body[data-state="menu"] #pauseBtn,
+body[data-state="gameover"] .hud,body[data-state="gameover"] #objective,body[data-state="gameover"] #pauseBtn,
+body[data-state="complete"] .hud,body[data-state="complete"] #objective,body[data-state="complete"] #pauseBtn{display:none!important}
+body[data-state="menu"] #title,body[data-state="gameover"] #title,body[data-state="complete"] #title,
+body[data-state="menu"] #touch,body[data-state="gameover"] #touch,body[data-state="complete"] #touch,
+body[data-state="paused"] #touch{display:none!important}
+@media(max-width:640px){#title{display:none}#pauseBtn,#muteBtn{top:148px}
+#radioPanel{max-height:62dvh}#radioTagline{display:none}.radioPreset{min-height:44px}}
+#pauseOverlay{position:fixed;inset:0;z-index:35;display:grid;place-items:center;background:rgba(4,12,10,.55)}
+#pauseOverlay[hidden]{display:none!important}
+#pauseOverlay .card{width:min(420px,94vw)}
+#countdown{position:fixed;top:34%;left:50%;transform:translate(-50%,-50%);z-index:36;font-size:clamp(44px,10vw,84px);font-weight:1000;color:#ffc928;text-shadow:0 6px 30px #000;pointer-events:none}
+#countdown[hidden]{display:none!important}
+#telemetry{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:24;background:rgba(4,12,10,.85);border:1px solid rgba(255,201,40,.6);border-radius:12px;padding:8px 11px;font:12px/1.5 ui-monospace,monospace;color:#fff0d2;pointer-events:none;white-space:pre}
+#telemetry[hidden]{display:none!important}
+#radioClose{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:rgba(246,240,223,.1);color:#f6f0df;border:1px solid rgba(246,240,223,.4);font-size:18px}
+#radioResume{width:100%;min-height:48px;margin-top:11px;background:#e3b959;color:#04120d}
+#radioResume[hidden],#radioPausedNote[hidden]{display:none!important}
+#radioPausedNote{margin-top:10px;font-size:12.5px;font-weight:800;color:#e3b959}
+@media(prefers-reduced-motion:reduce){#pauseBtn:active,#muteBtn:active{transform:none}}
 @media(prefers-reduced-motion:reduce){#radioWrap *,#radioWrap *::before,#radioWrap *::after{animation:none!important;transition:none!important}#radioWrap button:active{transform:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-</head><body>
+</head><body data-state="menu">
 <div id="game"></div><div id="vignette"></div><div id="speedfx"></div>
-<div class="hud">
+<div class="hud" id="hud">
  <div class="pill"><span>Distance</span><b id="score">0 m</b></div>
  <div class="pill"><span>Speed</span><b id="speed">0 km/h</b></div>
  <div class="pill"><span>Police gap</span><b id="gap">18 m</b></div>
@@ -106,7 +131,7 @@ button:active{transform:scale(.97)}
 <h2 id="ovTitle">Lagos no dey wait.</h2>
 <p id="ovText">Outrun the police across the bridge. Dodge danfo traffic, keep your speed up, and do not let them close the gap.</p>
 <div id="missionGrid" class="missions"></div><div class="btnrow"><button id="startBtn">Free chase</button><button id="nextBtn" class="ghost" style="display:none">Next mission</button><button id="missionsBtn" class="ghost" style="display:none">Missions</button></div><p id="bank" class="keys"></p>
-<p class="keys">← → or A/D steer · ↑/W accelerate · ↓/S brake<br>Keys 1-6 visual versions / M mute / R restart / Shift+R radio</p>
+<p class="keys">← → or A/D steer · ↑/W accelerate · ↓/S brake<br>Drag to steer, drag up to accelerate, down to brake · P or Esc pause · Keys 1-6 visual versions / M mute / R restart / Shift+R radio</p>
 </div></div>
 <div id="touch">
  <div class="touchGroup"><button data-k="left">◀</button><button data-k="right">▶</button></div>
@@ -118,10 +143,10 @@ button:active{transform:scale(.97)}
    <img id="radioLogo" alt="NSOS Radio logo">
    <div class="radioTitles"><div id="radioName">NSOS RADIO</div><div id="radioTagline"></div></div>
    <div class="radioBars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-   <div id="radioBadge">LIVE</div>
+   <div id="radioBadge">LIVE</div><button id="radioClose" type="button" aria-label="Close NSOS Radio panel">&#10005;</button>
   </div>
   <div id="radioProgramme"><b id="radioProgTitle">Programme</b><span id="radioProgMeta"></span></div>
-  <div class="radioStatusBox"><small>NOW PLAYING</small><div id="radioStatus" role="status" aria-live="polite">Ready, tap play</div><div id="radioSub"></div></div>
+  <div id="radioPausedNote" hidden>Game paused while radio is open.</div><div class="radioStatusBox"><small>RADIO STATUS</small><div id="radioStatus" role="status" aria-live="polite">Ready, tap play</div><div id="radioSub"></div></div>
   <div class="radioControls">
    <button id="radioPlay" type="button" aria-label="Play NSOS Radio">&#9654;</button>
    <div class="radioVol"><label for="radioVolume">RADIO VOLUME</label><input id="radioVolume" type="range" min="0" max="100" step="1" value="70" aria-label="Radio volume"></div>
@@ -131,10 +156,18 @@ button:active{transform:scale(.97)}
    <button class="radioPreset empty" type="button" data-preset="1" aria-pressed="false"><small>PRESET 2</small>Empty preset</button>
    <button class="radioPreset empty" type="button" data-preset="2" aria-pressed="false"><small>PRESET 3</small>Empty preset</button>
   </div>
-  <div class="radioFoot">Synchronized recorded programme cycle, online only, no FM frequency. AI voices: Wale Adewale and Funmi Adebayo, original synthetic Nigerian voices. <a id="radioSite" href="https://radio.nsos.top" target="_blank" rel="noopener">radio.nsos.top</a></div>
+  <button id="radioResume" type="button" hidden>Resume game</button><div class="radioFoot">Synchronized recorded programme cycle, online only, no FM frequency. AI voices: Wale Adewale and Funmi Adebayo, original synthetic Nigerian voices. <a id="radioSite" href="https://radio.nsos.top" target="_blank" rel="noopener">radio.nsos.top</a></div>
  </section>
  <button id="radioBtn" type="button" aria-expanded="false" aria-controls="radioPanel" aria-label="Open NSOS Radio panel"><span id="radioDot" aria-hidden="true"></span>RADIO</button>
 </div>
+<button id="muteBtn" type="button" aria-label="Mute game and radio" aria-pressed="false">&#128266;</button>
+<button id="pauseBtn" type="button" aria-label="Pause game">&#10073;&#10073;</button>
+<div id="pauseOverlay" hidden role="dialog" aria-label="Game paused"><div class="card">
+<h2>Paused</h2><p id="pauseText">Police, timers and traffic are frozen.</p>
+<div class="btnrow"><button id="resumeBtn">Resume</button><button id="restartBtn" class="ghost">Restart</button><button id="pauseMissionsBtn" class="ghost">Missions</button><button id="pauseRadioBtn" class="ghost">Radio</button></div>
+<p class="keys">P or Esc resumes. Opening radio keeps the game paused.</p></div></div>
+<div id="countdown" hidden aria-live="polite"></div>
+<div id="telemetry" hidden></div>
 <div id="warn">Self-contained build · Three.js vendored locally (MIT)</div>
 
 <script type="module">
@@ -2071,12 +2104,12 @@ function pilotBurst(x,y,z,color=0xffc928){
 function pilotUpdate(dt){
  const market=currentDistrict===2||currentDistrict===4;
  for(const c of pilotCrew){ // v5-perf distance cull, recycle still runs
-  if(running)c.g.position.z+=speed*dt;
+  if(running&&!paused)c.g.position.z+=speed*dt;
   if(c.g.position.z>34)c.g.position.z-=186;
   c.g.visible=market&&!(currentDistrict===4&&c===pilotCrew[1])&&c.g.position.z>-115&&c.g.position.z<30;
  }
  pilotHeroUpdate(dt);
- if(running)pilotPolice.position.z+=speed*dt;
+ if(running&&!paused)pilotPolice.position.z+=speed*dt;
  if(pilotPolice.position.z>34)pilotPolice.position.z-=186;
  pilotPolice.visible=market&&pilotPolice.position.z>-115&&pilotPolice.position.z<30;
  // animate every person; excitement rises as the player car passes their cluster.
@@ -2182,7 +2215,7 @@ function pilotUpdate(dt){
   b.pts.material.opacity=k*k*.95;
   b.ring.scale.addScalar(dt*(b.kind==='checkpoint'?6.5:3.1));
   b.ring.material.opacity=.8*k;
-  if(running){b.pts.position.z+=speed*dt;b.ring.position.z+=speed*dt;}
+  if(running&&!paused){b.pts.position.z+=speed*dt;b.ring.position.z+=speed*dt;}
   if(b.life<=0){b.pts.visible=false;b.ring.visible=false;}
  }
 }
@@ -2198,38 +2231,38 @@ function missionProgress(){
  if(mission.type==='timed')extra=` · ${Math.max(0,timeLeft).toFixed(0)}s left`;
  if(mission.type==='final')extra=` · gaps ${gapMilestones.size}/3`;
  if(mission.type==='coins')extra=` · crashes ${crashes}`;
- return{label:`Mission ${mission.id} · ${mission.district}`,text:`${mission.goal} · ${mission.type==='distance'||mission.type==='timed'||mission.type==='final'?Math.round(distance)+' / '+mission.target+' m':cur+' / '+mission.target}${extra}`,pct:Math.max(0,Math.min(100,pct))};
+ return{label:`Mission ${mission.id} · ${mission.district}`,text:`${mission.goal}: ${mission.type==='distance'||mission.type==='timed'||mission.type==='final'?Math.round(distance)+' / '+mission.target+' m':cur+' / '+mission.target}${extra}`,pct:Math.max(0,Math.min(100,pct))};
 }
 function updateObjective(){const o=missionProgress();$('objLabel').textContent=o.label;$('objText').textContent=o.text;$('objFill').style.width=o.pct+'%';}
 function renderMissions(){
  $('missionGrid').innerHTML=MISSIONS.map(m=>{const locked=m.id>progress.unlocked,stars=progress.stars[m.id]||0;
-  return `<button class="mission ${locked?'locked':''}" data-mission="${m.id}" ${locked?'disabled':''}><b>${locked?'🔒':'▶'} ${m.id}. ${m.name}</b><small>${m.goal}<br>Reward ${m.reward} coins</small><span class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</span></button>`}).join('');
+  return `<button class="mission ${locked?'locked':''}" data-mission="${m.id}" ${locked?'disabled':''}><b>${locked?'🔒':'▶'} ${m.id}. ${m.name}</b><small>${m.goal}<br>Reward ${m.reward}+ coins on completion</small><span class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</span></button>`}).join('');
  document.querySelectorAll('[data-mission]').forEach(b=>{b.onclick=()=>start(+b.dataset.mission);
   const preview=()=>applyDistrict(+b.dataset.mission);b.onmouseenter=preview;b.onfocus=preview;});
- $('bank').textContent=`Proof coin bank: ${progress.bank} · Unlocked: Mission ${progress.unlocked} / 5`;
+ $('bank').textContent=`Banked proof coins: ${progress.bank} (banked only when a mission is completed) · Unlocked: Mission ${progress.unlocked} / 5`;
 }
 function showMissions(title='Choose your Lagos mission',text='Complete missions to unlock the next district. Free chase stays open anytime.'){
- running=false;$('ovTitle').textContent=title;$('ovText').textContent=text;
+ running=false;mission=null;clearPause();closeRadioPanel();setUiState('menu');resetHud();$('objLabel').textContent='Mission';$('objText').textContent='Choose a mission';$('objFill').style.width='0%';$('ovTitle').textContent=title;$('ovText').textContent=text;
  $('missionGrid').style.display='grid';$('startBtn').textContent='Free chase';$('nextBtn').style.display='none';$('missionsBtn').style.display='none';
- renderMissions();$('overlay').style.display='grid';updateObjective();
+ renderMissions();$('overlay').style.display='grid';
 }
 function completeMission(){
- if(!mission||missionDone)return;missionDone=true;running=false;
+ if(!mission||missionDone)return;missionDone=true;running=false;clearPause();closeRadioPanel();setUiState('complete');
  let stars=1+(crashes===0?1:0)+((mission.type==='timed'&&timeLeft>15)||coinsCollected>=15||nearMiss>=12||gap>=30||distance>=mission.target*1.05?1:0);
  stars=Math.min(3,stars);const reward=mission.reward+stars*25+coinsCollected*2;
  progress.bank+=reward;progress.stars[mission.id]=Math.max(progress.stars[mission.id]||0,stars);
  progress.unlocked=Math.max(progress.unlocked,Math.min(5,mission.id+1));saveProgress();
  $('ovTitle').textContent=`Mission complete ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}`;
- $('ovText').textContent=`${mission.name} cleared. Reward ${reward} proof coins. Distance ${Math.round(distance)} m, coins ${coinsCollected}, near-misses ${nearMiss}, crashes ${crashes}.`;
+ $('ovText').textContent=`${mission.name} cleared. Reward ${reward} proof coins banked. Distance ${Math.round(distance)} m, coins ${coinsCollected}, near-misses ${nearMiss}, crashes ${crashes}.`;
  $('missionGrid').style.display='none';$('startBtn').textContent='Replay mission';
  $('nextBtn').style.display=mission.id<5?'':'none';$('missionsBtn').style.display='';
  renderMissions();$('overlay').style.display='grid';toast('MISSION COMPLETE ★');
  if(audio)audio.gain.gain.value=0;
 }
 function failMission(reason){
- if(missionDone)return;missionDone=true;running=false;crashSound();
- $('ovTitle').textContent='Mission failed';
- $('ovText').textContent=`${reason} ${mission?mission.name:''}: ${Math.round(distance)} m, ${coinsCollected} coins, ${nearMiss} near-misses. Run am again.`;
+ if(missionDone)return;missionDone=true;running=false;clearPause();closeRadioPanel();setUiState('gameover');crashSound();
+ $('ovTitle').textContent=mission?'Mission failed':'Chase over';
+ $('ovText').textContent=`${reason} ${mission?mission.name:'Free chase run'}: ${Math.round(distance)} m, ${coinsCollected} coins collected this run, ${nearMiss} near-misses. Proof coins bank only when a mission is completed. Run am again.`;
  $('missionGrid').style.display='none';$('startBtn').textContent=mission?'Retry mission':'Restart chase';
  $('nextBtn').style.display='none';$('missionsBtn').style.display='';
  renderMissions();$('overlay').style.display='grid';if(audio)audio.gain.gain.value=0;
@@ -2285,6 +2318,35 @@ function applyDistrict(id){
 
 // ---------- game state ----------
 let version=6,running=false,over=false,distance=0,speed=0,gap=18,steer=0,shake=0,crashCool=0,time=0;
+let paused=false,pauseReason=null,resumeTimer=0,countdownStep=0,countdownNextAt=0,gapRate=0,dragSteer=0,dragThrottle=0,radioReturnToPause=false;
+const debugTelemetry=new URLSearchParams(location.search).has('debug');
+function setUiState(state){document.body.dataset.state=state;}
+function resetHud(){$('score').textContent='0 m';$('speed').textContent='0 km/h';$('gap').textContent='18 m';}
+function closeRadioPanel(){if(window.__pilotRadio)window.__pilotRadio.close({resume:false});}
+function syncMuteUi(){const b=$('muteBtn');if(b){b.innerHTML=muted?'&#128263;':'&#128266;';b.setAttribute('aria-pressed',String(muted));b.setAttribute('aria-label',muted?'Unmute game and radio':'Mute game and radio');}}
+function toggleMute(){muted=!muted;if(audio&&muted)audio.gain.gain.value=0;syncMuteUi();if(window.__pilotRadio){window.__pilotRadio.syncMute();if(!muted&&running&&window.__pilotRadio.state==='ready')window.__pilotRadio.joinFromStart();}}
+function clearPause(){paused=false;pauseReason=null;radioReturnToPause=false;clearTimeout(resumeTimer);$('pauseOverlay').hidden=true;$('countdown').hidden=true;const rb=$('radioResume');if(rb)rb.hidden=true;const pn=$('radioPausedNote');if(pn)pn.hidden=true;}
+function pauseGame(reason='manual'){
+ if(!running)return false;
+ clearTimeout(resumeTimer);$('countdown').hidden=true;
+ paused=true;pauseReason=reason;for(const k in keys)keys[k]=false;dragSteer=0;dragThrottle=0;
+ $('pauseOverlay').hidden=reason!=='manual';
+ if(audio)audio.gain.gain.value=0;
+ setUiState('paused');return true;
+}
+function resumeGame(withCountdown=true){
+ if(!running||!paused)return false;
+ $('pauseOverlay').hidden=true;
+ const finish=()=>{paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');toast('Go!');};
+ if(!withCountdown||reducedMotion){finish();return true;}
+ pauseReason='countdown';countdownStep=3;const cd=$('countdown');cd.hidden=false;cd.textContent=3;
+ countdownNextAt=performance.now()+350;return true;
+}
+function togglePause(){
+ if(!running)return;
+ if(window.__pilotRadio&&window.__pilotRadio.panelOpen){window.__pilotRadio.close();return;}
+ if(paused)resumeGame(true);else pauseGame('manual');
+}
 const keys={};
 function applyVersion(v){
  version=Math.max(1,Math.min(6,v));$('ver').textContent=version+' / 6';
@@ -2321,9 +2383,9 @@ function reset(){
  updateObjective();
 }
 function start(missionId=null){
+ if(missionId&&missionId!=='free'&&missionId>progress.unlocked){showMissions('Mission locked','Complete the previous Lagos district first.');return;}
  mission=missionId==='free'?null:missionId?MISSIONS.find(m=>m.id===missionId):mission;
- if(missionId&&missionId>progress.unlocked){showMissions('Mission locked','Complete the previous Lagos district first.');return;}
- reset();running=true;$('overlay').style.display='none';initAudio();if(audio)audio.ctx.resume();if(window.__pilotRadio)window.__pilotRadio.joinFromStart();
+ clearPause();closeRadioPanel();reset();running=true;setUiState('running');$('overlay').style.display='none';initAudio();if(audio)audio.ctx.resume();if(window.__pilotRadio)window.__pilotRadio.joinFromStart();
  toast(mission?`Mission ${mission.id}: ${mission.name}`:'Free chase');
 }
 function gameOver(reason){failMission(reason);}
@@ -2332,11 +2394,19 @@ $('nextBtn').onclick=()=>start(Math.min(5,(mission?.id||1)+1));
 $('missionsBtn').onclick=()=>showMissions();
 addEventListener('keydown',e=>{
  if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'))return;
+ if((e.key===' '||e.key==='Enter')&&e.target&&e.target.tagName==='BUTTON')return; // native button activation, no double fire
  keys[e.key.toLowerCase()]=true;
  if(e.key>='1'&&e.key<='6')applyVersion(+e.key);
- if(e.key.toLowerCase()==='m'){muted=!muted;if(audio&&muted)audio.gain.gain.value=0;if(window.__pilotRadio)window.__pilotRadio.syncMute();}
- if(e.key.toLowerCase()==='r'&&e.shiftKey){if(window.__pilotRadio)window.__pilotRadio.togglePanel();}
- else if(e.key.toLowerCase()==='r')start(mission?mission.id:null);
+ const k=e.key.toLowerCase();
+ if(k==='m')toggleMute();
+ if(k==='p'){togglePause();e.preventDefault();return;}
+ if(e.key==='Escape'){
+   if(window.__pilotRadio&&window.__pilotRadio.panelOpen)return; // radio handler closes and resumes
+   if(running){togglePause();e.preventDefault();return;}
+ }
+ if(k==='r'&&e.shiftKey){if(window.__pilotRadio)window.__pilotRadio.togglePanel();}
+ else if(k==='r'&&!paused)start(mission?mission.id:null);
+ if(e.key===' '&&paused){resumeGame(true);e.preventDefault();return;}
  if(e.key===' '&&!running)start(mission?mission.id:null);
  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
 });
@@ -2345,28 +2415,52 @@ document.querySelectorAll('#touch button').forEach(b=>{
  const k=b.dataset.k,on=e=>{e.preventDefault();keys[k]=true;if(!running&&$('overlay').style.display==='none')start(mission?mission.id:null);},off=e=>{e.preventDefault();keys[k]=false;};
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);
 });
+$('pauseBtn').onclick=()=>togglePause();
+$('muteBtn').onclick=()=>toggleMute();
+$('resumeBtn').onclick=()=>resumeGame(true);
+$('restartBtn').onclick=()=>start(mission?mission.id:'free');
+$('pauseMissionsBtn').onclick=()=>showMissions();
+$('pauseRadioBtn').onclick=()=>{if(window.__pilotRadio)window.__pilotRadio.open();};
+syncMuteUi();
+// v6 mouse and touch drag steering on the canvas only, UI stays clickable
+(()=>{let drag=null;const el=renderer.domElement;el.style.touchAction='none';
+ el.addEventListener('contextmenu',e=>e.preventDefault());
+ el.addEventListener('pointerdown',e=>{if(!running||paused||e.button!==0||!e.isPrimary)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{el.setPointerCapture(e.pointerId);}catch(err){}});
+ el.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+  dragSteer=Math.max(-1,Math.min(1,(e.clientX-drag.x)/90));
+  const dy=e.clientY-drag.y;dragThrottle=dy<-28?1:dy>28?-1:0;});
+ const end=e=>{if(drag&&e.pointerId===drag.id){drag=null;dragSteer=0;dragThrottle=0;}};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);})();
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;dragSteer=0;dragThrottle=0;if(running&&!paused)pauseGame('manual');});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)pauseGame('manual');});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(v5PixelRatio());renderer.setSize(innerWidth,innerHeight);}); // v5-perf
 
 applyVersion(6);reset();showMissions();
 const closeup=new URLSearchParams(location.search).has('closeup');
-if(closeup){$('overlay').style.display='none';player.position.set(-2.1,0,-.6);player.rotation.y=.32;police.position.set(2.15,0,1.5);police.rotation.y=-.38;if(traffic[0]){traffic[0].position.set(-.2,0,-7.5);traffic[0].rotation.y=.18;}}
+if(closeup){setUiState('running');$('overlay').style.display='none';player.position.set(-2.1,0,-.6);player.rotation.y=.32;police.position.set(2.15,0,1.5);police.rotation.y=-.38;if(traffic[0]){traffic[0].position.set(-.2,0,-7.5);traffic[0].rotation.y=.18;}}
 const params=new URLSearchParams(location.search);if(params.has('unlockall')){progress.unlocked=5;saveProgress();renderMissions();}if(params.has('autostart'))start(params.get('mission')?+params.get('mission'):'free');if(params.has('complete'))setTimeout(()=>{if(mission?.type==='coins')window.__owoTa.setState({coinsCollected:mission.target});else if(mission?.type==='nearmiss')window.__owoTa.setState({nearMiss:mission.target});else window.__owoTa.setState({distance:mission?.target||800,gap:38});},600);
 
 const clock=new THREE.Clock();
 function animate(){
  requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.05);time+=dt;
+ const dt=Math.min(clock.getDelta(),.05);
+ if(paused&&pauseReason==='countdown'&&performance.now()>=countdownNextAt){
+   countdownStep--;
+   if(countdownStep<=0){paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');toast('Go!');}
+   else{$('countdown').textContent=countdownStep;countdownNextAt=performance.now()+350;}
+ }
+ const gdt=paused?0:dt;time+=gdt;
  const left=keys.arrowleft||keys.a||keys.left,right=keys.arrowright||keys.d||keys.right;
- const up=keys.arrowup||keys.w||keys.up,down=keys.arrowdown||keys.s||keys.down;
- if(running){
+ const up=keys.arrowup||keys.w||keys.up||dragThrottle>0,down=keys.arrowdown||keys.s||keys.down||dragThrottle<0;
+ if(running&&!paused){
    speed+=((up?13:0)-(down?20:0)+(speed<21?2.2:-1.1))*dt;
    speed=THREE.MathUtils.clamp(speed,7,43);
-   steer=THREE.MathUtils.lerp(steer,(left?-1:0)+(right?1:0),1-Math.pow(.001,dt));
+   steer=THREE.MathUtils.lerp(steer,Math.max(-1,Math.min(1,(left?-1:0)+(right?1:0)+dragSteer)),1-Math.pow(.001,dt));
    player.position.x=THREE.MathUtils.clamp(player.position.x+steer*(7+speed*.16)*dt,-5.35,5.35);
    player.rotation.z=-steer*.09;player.rotation.y=-steer*.16;
    distance+=speed*dt;missionTime+=dt;if(mission?.type==='timed')timeLeft-=dt;crashCool=Math.max(0,crashCool-dt);shake=Math.max(0,shake-dt*2.2);
    // police: faster player opens gap, slow/crash closes it
-   gap+=(speed-(mission?mission.police:24))*dt*.34;gap=THREE.MathUtils.clamp(gap,0,42);
+   gapRate=(speed-(mission?mission.police:24))*.34;gap+=gapRate*dt;gap=THREE.MathUtils.clamp(gap,0,42);
    police.position.x=THREE.MathUtils.lerp(police.position.x,player.position.x*.88,1-Math.pow(.08,dt));
    police.position.z=6.3+gap*.12;police.rotation.y=(player.position.x-police.position.x)*-.035;
    // world scroll + recycle
@@ -2375,8 +2469,8 @@ function animate(){
      c.position.z+=(speed-c.userData.speed)*dt;
      c.userData.wheels.forEach(w=>w.rotation.x+=c.userData.speed*dt/.39);
      if(c.position.z>28){c.position.z=-rnd(mission?125:150,mission?205:230);c.userData.passed=false;c.position.x=[-4.3,0,4.3][Math.random()*3|0]+rnd(-.5,.5);c.userData.speed=rnd(9,16);}
-     if(crashCool<=0&&Math.abs(c.position.z-player.position.z)<4.4&&Math.abs(c.position.x-player.position.x)<1.85){
-       crashCool=1.1;shake=1;crashes++;speed=Math.max(8,speed*.48);gap=Math.max(0,gap-6.5);crashSound();
+     if(c.userData.v5Active!==false&&crashCool<=0&&Math.abs(c.position.z-player.position.z)<4.4&&Math.abs(c.position.x-player.position.x)<1.85){
+       crashCool=1.1;shake=1;crashes++;speed=Math.max(8,speed*.48);gap=Math.max(4,gap-6.5);crashSound(); // v6 crash keeps a recoverable gap, never an instant catch
        player.position.x+=player.position.x<c.position.x?-1.1:1.1;
      }
    }
@@ -2396,9 +2490,9 @@ function animate(){
   seg.userData.detail.visible=version>=2&&z>-192&&z<56;} // detail is 85 percent fogged by 192 m
  traffic.forEach(c=>c.visible=c.userData.v5Active!==false&&c.position.z>-(scene.fog.far+10)&&c.position.z<45); // v5-perf far traffic cull, env segment cull kept (coordinator rebase)
  for(const c of traffic)if(c.userData.detail)c.userData.detail.visible=version>=2&&c.position.z>-115; // v5 traffic detail cull, env segment cull kept (coordinator rebase)
- coins.forEach(c=>c.rotation.y+=dt*2);
- player.userData.wheels.forEach(w=>w.rotation.x+=speed*dt/.39);
- police.userData.wheels.forEach(w=>w.rotation.x+=speed*dt/.39);
+ coins.forEach(c=>c.rotation.y+=gdt*2);
+ player.userData.wheels.forEach(w=>w.rotation.x+=(paused?0:speed*dt/.39));
+ police.userData.wheels.forEach(w=>w.rotation.x+=(paused?0:speed*dt/.39));
  // flashing light bar
  const flash=reducedMotion?null:Math.sin(time*11)>0; // v5 steady light bar, no strobe
  if(police.userData.lightBar){
@@ -2416,7 +2510,7 @@ function animate(){
  v5PoliceGlowR.material.opacity=version>=2?(flash===null?.12:flash?.3:.03):0;
  v5PoliceGlowB.material.opacity=version>=2?(flash===null?.12:flash?.03:.3):0;
  // siren: two-tone, louder + panned as police closes in
- if(audio&&version>=6&&running&&!muted){
+ if(audio&&version>=6&&running&&!paused&&!muted){
    audio.osc.frequency.setTargetAtTime(Math.sin(time*5.2)>0?920:640,audio.ctx.currentTime,.03);
    audio.gain.gain.setTargetAtTime(THREE.MathUtils.clamp(.09-gap*.0022,.012,.085),audio.ctx.currentTime,.08);
    if(audio.pan)audio.pan.pan.setTargetAtTime(THREE.MathUtils.clamp((police.position.x-player.position.x)*.16,-.8,.8),audio.ctx.currentTime,.08);
@@ -2427,12 +2521,14 @@ function animate(){
  if(closeup){camera.position.set(7.6,3.1,8.8);camera.lookAt(0,.85,-.4);}
  else{camera.position.set(player.position.x*.5+(portrait?1.3:3.3)+shx,(portrait?9.2:6.3)+shy,portrait?21.5:17.8);
  camera.lookAt(player.position.x*.78,1.0,-24);}
- waterTex.offset.y-=dt*(running?speed*.012:.02);waterTex.offset.x+=dt*.008;
- $('speedfx').style.opacity=running&&!reducedMotion?THREE.MathUtils.clamp((speed-34)/70,0,.24):0; // v5 softer
- $('score').textContent=Math.round(distance)+' m';
+ waterTex.offset.y-=gdt*(running?speed*.012:.02);waterTex.offset.x+=gdt*.008;
+ $('speedfx').style.opacity=running&&!paused&&!reducedMotion?THREE.MathUtils.clamp((speed-34)/70,0,.24):0; // v5 softer
+ if(running){$('score').textContent=Math.round(distance)+' m';
  $('speed').textContent=Math.round(speed*3.6)+' km/h';
- $('gap').textContent=Math.max(0,Math.round(gap))+' m';
- pilotUpdate(dt);
+ $('gap').textContent=Math.max(0,Math.round(gap))+' m';}
+ if(debugTelemetry){const t=$('telemetry');t.hidden=false;
+  t.textContent=`speed ${Math.round(speed*3.6)} km/h  police ${Math.round((mission?mission.police:24)*3.6)} km/h\ngap ${gap.toFixed(1)} m  gapRate ${gapRate.toFixed(2)} m/s\ndist ${Math.round(distance)} m  crashes ${crashes}  paused ${paused}${pauseReason?' ('+pauseReason+')':''}`;}
+ pilotUpdate(gdt);
  renderer.render(scene,camera);
 }
 // v5-perf one-time trims: small mobile shadow casters off, static matrices frozen.
@@ -2489,7 +2585,8 @@ const radioEls = {
   badge: $('radioBadge'), progTitle: $('radioProgTitle'), progMeta: $('radioProgMeta'),
   status: $('radioStatus'), sub: $('radioSub'), play: $('radioPlay'),
   volume: $('radioVolume'), site: $('radioSite'), preset1: $('radioPreset1'),
-  presets: [...document.querySelectorAll('.radioPreset')]
+  presets: [...document.querySelectorAll('.radioPreset')], close: $('radioClose'),
+  resume: $('radioResume'), pausedNote: $('radioPausedNote')
 };
 let radioState = 'ready';       // ready|connecting|playing|paused|reconnecting|error|pending
 let radioUserVolume = 0.7;
@@ -2548,20 +2645,25 @@ const RADIO_STATUS = {
 };
 function radioRenderStatus() {
   const base = RADIO_STATUS[radioState] || RADIO_STATUS.ready;
-  radioEls.status.textContent = radioMessageOverride ? radioMessageOverride[0] : base[0];
+  radioEls.status.textContent = radioMessageOverride ? radioMessageOverride[0]
+    : (muted && radioState === 'playing') ? 'Playing, muted' : base[0];
   let sub = radioMessageOverride ? radioMessageOverride[1] : base[1];
-  if (muted && radioState === 'playing') sub += ' Game is muted (M), so radio is silent.';
+  if (muted) sub += ' Game and radio are muted. Tap the speaker button or press M to unmute.';
   radioEls.sub.textContent = sub;
   radioEls.wrap.dataset.state = radioState;
   radioEls.badge.textContent =
     radioState === 'error' ? 'ERROR' :
+    muted && radioState === 'playing' ? 'MUTED' :
     radioState === 'paused' ? 'PAUSED' :
     radioState === 'pending' ? 'PENDING' : 'LIVE';
   const busy = radioState === 'playing' || radioState === 'connecting' || radioState === 'reconnecting';
   radioEls.play.innerHTML = busy ? '&#10073;&#10073;' : '&#9654;';
   radioEls.play.setAttribute('aria-label', busy ? 'Pause NSOS Radio' : 'Play NSOS Radio');
   radioEls.btn.setAttribute('aria-label',
-    (radioEls.panel.hidden ? 'Open' : 'Close') + ' NSOS Radio panel. Radio is ' + radioState + '.');
+    (radioEls.panel.hidden ? 'Open' : 'Close') + ' NSOS Radio panel. Radio is ' + radioState +
+    (muted ? ' but muted' : '') + '.');
+  if (radioEls.resume) radioEls.resume.hidden = !(running && paused && pauseReason === 'radio');
+  if (radioEls.pausedNote) radioEls.pausedNote.hidden = !(running && paused);
 }
 function radioSetState(state) { radioState = state; radioRenderStatus(); }
 function radioFlashMessage(main, sub) {
@@ -2815,14 +2917,26 @@ function radioSelectPreset(index) {
   radioFlashMessage('Preset ' + (index + 1) + ' empty', 'No station is set for this slot yet. NSOS Radio stays on preset 1.');
 }
 function radioOpen() {
+  if (running && !paused) pauseGame('radio');
+  else if (running && paused && pauseReason === 'manual') {
+    radioReturnToPause = true; $('pauseOverlay').hidden = true;
+  } else if (running && paused && pauseReason === 'countdown') {
+    clearTimeout(resumeTimer); $('countdown').hidden = true; pauseReason = 'radio';
+  }
   radioEls.panel.hidden = false;
   radioEls.btn.setAttribute('aria-expanded', 'true');
   radioRenderProgramme();
   radioRenderStatus();
 }
-function radioClose() {
+function radioClose(opts = {}) {
+  const wasOpen = !radioEls.panel.hidden;
   radioEls.panel.hidden = true;
   radioEls.btn.setAttribute('aria-expanded', 'false');
+  if (wasOpen && opts.resume !== false && running && paused && pauseReason === 'radio') {
+    resumeGame(true);
+  } else if (wasOpen && radioReturnToPause && running && paused) {
+    radioReturnToPause = false; $('pauseOverlay').hidden = false;
+  }
   radioRenderStatus();
 }
 function radioTogglePanel() { radioEls.panel.hidden ? radioOpen() : radioClose(); }
@@ -2845,6 +2959,8 @@ function radioRefresh() {
 }
 radioEls.logo.addEventListener('error', () => { radioEls.logo.hidden = true; });
 radioEls.btn.addEventListener('click', radioTogglePanel);
+radioEls.close.addEventListener('click', () => { radioClose(); radioEls.btn.focus(); });
+radioEls.resume.addEventListener('click', () => { radioClose(); radioEls.btn.focus(); });
 radioEls.play.addEventListener('click', radioTogglePlay);
 radioEls.presets.forEach((b, i) => b.addEventListener('click', () => radioSelectPreset(i)));
 radioEls.volume.addEventListener('input', () => {
@@ -2889,6 +3005,7 @@ window.__pilotRadio = {
   get nativeHls() { return radioNativeHls; },
   get volume() { return radioUserVolume; },
   get duckFactor() { return radioDuck; },
+  get gamePaused() { return paused; },
   get muted() { return muted; },
   get userPaused() { return radioUserPaused; },
   get serverTimeKnown() { return radioServerTimeKnown; },
@@ -2909,9 +3026,9 @@ window.__pilotRadio = {
     radioApplyVolume();
   },
   duckCrash: () => { radioCrashDuckUntil = Date.now() + 1800; radioDuck = 0.25; radioApplyVolume(); },
-  syncMute: () => { radioLastMuted = muted; radioApplyVolume(); radioRenderStatus(); },
+  syncMute: () => { radioLastMuted = muted; radioApplyVolume(); radioRenderStatus(); if (typeof syncMuteUi === 'function') syncMuteUi(); },
   refresh: radioRefresh
 };
 window.__pilot={characters:'v4',radio:window.__pilotRadio,crew:pilotCrew,people:pilotPeople,police:pilotPolice,bursts:burstPool,reducedMotion,pilotBurst,v4:{dust:v4Dust,elements:v4Elements},v5:{elements:v5Elements,exhaust:v5Exhaust,streaks:v5SpeedStreaks,headPool:v5HeadPool},hero:pilotHero,heroConductor,heroDriver,heroPassengers,heroBoard,pilotHeroShout,get heroPhrase(){return heroPhrase},get heroLastShout(){return heroLastShout}};
-window.__owoTa={scene,renderer,player,police,start,applyVersion,applyDistrict,showMissions,completeMission,MISSIONS,DISTRICTS,get progress(){return progress},get state(){return{running,distance,speed,gap,version,mission:mission?.id||null,district:currentDistrict,coinsCollected,nearMiss,crashes,timeLeft,checkpoints:[...checkpointsHit],gapMilestones:[...gapMilestones]}},setState(patch){if(patch.distance!==undefined)distance=patch.distance;if(patch.coinsCollected!==undefined)coinsCollected=patch.coinsCollected;if(patch.nearMiss!==undefined)nearMiss=patch.nearMiss;if(patch.gap!==undefined)gap=patch.gap;if(patch.timeLeft!==undefined)timeLeft=patch.timeLeft;updateObjective();checkMission();}};
+window.__owoTa={scene,renderer,player,police,start,applyVersion,applyDistrict,showMissions,completeMission,pauseGame,resumeGame,togglePause,toggleMute,MISSIONS,DISTRICTS,get progress(){return progress},get state(){return{running,paused,pauseReason,muted,dragSteer,dragThrottle,distance,speed,gap,gapRate,policeTarget:mission?mission.police:24,version,mission:mission?.id||null,district:currentDistrict,coinsCollected,nearMiss,crashes,timeLeft,checkpoints:[...checkpointsHit],gapMilestones:[...gapMilestones]}},setState(patch){if(patch.distance!==undefined)distance=patch.distance;if(patch.coinsCollected!==undefined)coinsCollected=patch.coinsCollected;if(patch.nearMiss!==undefined)nearMiss=patch.nearMiss;if(patch.gap!==undefined)gap=patch.gap;if(patch.timeLeft!==undefined)timeLeft=patch.timeLeft;updateObjective();checkMission();}};
 </script></body></html>
