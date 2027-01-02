@@ -1248,6 +1248,74 @@ body[data-state="running"] #radioWrap{bottom:calc(244px + var(--safeB))}
   transform:translateY(var(--arcY)) rotate(var(--arcR))!important}
 }
 @media(forced-colors:active){.touchGroup button{clip-path:none;filter:none;border:3px solid ButtonText}}
+
+/* ===== v13 declutter + fun UX: road and car are the hero =====
+   One objective line, one speed number, one gap bar, small radio.
+   Feedback only for important events. Controls stay thumb sized. */
+body[data-state="running"] .hud::before,body[data-state="paused"] .hud::before{height:calc(54px + var(--safeT));background:rgba(6,17,12,.88);border-bottom:3px solid var(--danfo)}
+.hudDist{top:calc(8px + var(--safeT));left:calc(12px + var(--safeL))}
+.hudDist span{display:none}.hudDist b{font-size:20px}
+#objective{top:calc(7px + var(--safeT));left:50%;transform:translateX(-50%);width:min(430px,52vw);text-align:center}
+#objLabel{display:none}#objective b{font-size:15px;white-space:nowrap}
+#objective .bar{height:4px;margin-top:5px;border:0;background:rgba(243,238,228,.25)}
+#objTicks{display:none}#objNext{display:none}
+.hudGap{top:calc(9px + var(--safeT));right:calc(72px + var(--safeR));width:104px}
+.hudGapTop span{display:none}.hudGapTop b{font-size:16px}
+.hudGap .gauge{height:5px;margin-top:3px;border:0}
+#pauseBtn{top:calc(7px + var(--safeT));right:calc(10px + var(--safeR));width:44px;height:44px;min-height:44px;border-width:2px;box-shadow:none}
+body[data-state="running"] #muteBtn{display:none}
+body[data-state="running"] .hudSpeed{right:calc(12px + var(--safeR));bottom:calc(238px + var(--safeB));width:auto;height:auto;background:none;border:0;box-shadow:none;color:var(--paper);text-shadow:0 2px 10px rgba(0,0,0,.8)}
+body[data-state="running"] .dialNum{padding:0;align-items:flex-end}
+body[data-state="running"] .dialNum b{font-size:24px;color:var(--paper)}
+body[data-state="running"] .dialNum span{display:none}
+body[data-state="running"] #radioWrap{left:calc(10px + var(--safeL));margin-left:0;bottom:calc(238px + var(--safeB));align-items:flex-start}
+body[data-state="running"] #radioBtn{min-width:44px;min-height:44px;padding:8px 10px;border:2px solid rgba(243,238,228,.75);box-shadow:none;font-size:11px;background:rgba(6,17,12,.82)}
+#toast{top:calc(72px + var(--safeT));padding:7px 13px;border-width:2px;box-shadow:none;font-size:clamp(16px,3vw,22px)}
+#gapWarn{top:calc(116px + var(--safeT));padding:6px 11px;border-width:2px;box-shadow:none;font-size:13px}
+#driveHint{display:none!important}
+#scorePop{top:30%;right:14px;padding:7px 11px;border-width:2px;box-shadow:none;font-size:16px}
+.touchGroup button{opacity:.94;filter:drop-shadow(0 4px 0 rgba(0,0,0,.65))}
+.touchGroup button::after{display:none}
+.touchGroup button svg{width:42px;height:42px}
+.touchGroup button span{font-size:17px;letter-spacing:.1em}
+.touchGroup button[data-k="up"] span{font-size:19px}
+/* menu: five-second start, no reading wall */
+body[data-state="menu"] #ovText,body[data-state="menu"] #controlsHint,body[data-state="menu"] .v8Meta{display:none}
+body[data-state="menu"] #ovTitle{display:none}
+body[data-state="menu"] .card{padding:16px 18px 14px;border-top-width:8px;box-shadow:none}
+.v8Word{font-size:clamp(44px,9vw,76px)}
+.v8Sub{margin-top:6px;padding:3px 9px;font-size:13px;letter-spacing:.34em}
+body[data-state="menu"] .btnrow{margin-top:14px}
+body[data-state="menu"] #primaryBtn{min-height:62px;font-size:17px}
+body[data-state="menu"] #startBtn{min-height:62px}
+.missions{margin-top:12px;gap:9px}
+.mission{min-height:158px;box-shadow:none}
+.mRoute{min-height:42px;padding:6px 10px}.mNum{font-size:25px}
+.mission .mName{padding-top:9px;font-size:15px}
+.mission .mMeta{display:none}
+.mission .mState{padding:6px 10px;font-size:11px}
+@media(max-width:640px){
+ #objective{width:46vw;left:47%}#objective b{font-size:13px}
+ .hudDist b{font-size:17px}.hudGap{width:74px;right:62px}.hudGapTop b{font-size:14px}
+ body[data-state="running"] .hudSpeed{bottom:calc(232px + var(--safeB))}
+ body[data-state="running"] #radioWrap{bottom:calc(232px + var(--safeB))}
+ .mission{min-width:0;min-height:146px}
+}
+
+/* v13b sticker budget: 8 persistent groups */
+.hudDist{display:none}
+.hudGap{opacity:0;transition:opacity .2s ease}
+.hudGap.danger{opacity:1}
+#objective{left:44%}
+body[data-state="running"] #radioWrap{top:calc(7px + var(--safeT));bottom:auto;left:calc(10px + var(--safeL))}
+body[data-state="running"] #radioBtn{width:44px;min-width:44px;height:44px;padding:6px}
+body[data-state="running"] #radioBtn span:last-child{display:none}
+body[data-state="running"] .hudSpeed{bottom:calc(250px + var(--safeB))}
+@media(max-width:640px){#objective{left:46%;width:42vw}body[data-state="running"] .hudSpeed{bottom:calc(244px + var(--safeB))}}
+
+/* v13c objective fit + radio icon only while running */
+body[data-state="running"] #radioBtn{font-size:0;gap:0}
+@media(max-width:640px){#objective{left:50%;width:56vw}#objText{font-size:12px}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head><body data-state="menu">
@@ -1449,14 +1517,14 @@ function v5Facade(style){return canvasTex(512,512,(g,w,h)=>{ // v5-env facade fa
  if(style===2||style===4){const names=['PURE WATER','MAMA PUT','ENTER WITH CHANGE','NO WAHALA','PROVISIONS','SALON']; // v11-env painted words at street level
   for(let c=0;c<cols;c++){const x=c*cw+6;g.fillStyle=['#7a2d16','#0b5d4f','#142638','#5d2a6e','#0d4d6e','#7a3b16'][c%6];
    g.fillRect(x,h-82,cw-12,24);g.fillStyle='#ffe9b0';g.font='900 '+(names[(c+style)%names.length].length>10?11:17)+'px Arial';g.textAlign='center'; // v11-env long words shrink to fit the board
-   g.fillText(names[(c+style)%names.length],x+(cw-12)/2,h-65);
+   /* v13 no baked facade words */
    const sg=g.createLinearGradient(0,h-56,0,h);sg.addColorStop(0,'rgba(255,200,120,.5)');sg.addColorStop(1,'rgba(120,80,40,.25)');
    g.fillStyle=sg;g.fillRect(x+4,h-54,cw-20,50);
    for(let s2=0;s2<6;s2++){g.fillStyle=s2%2?'rgba(243,238,228,.85)':'rgba(180,60,40,.85)'; // v11-env striped canvas awning over each shopfront
     g.fillRect(x+2+s2*(cw-16)/6,h-58,(cw-16)/6,7);}}}
  else for(let c=0;c<cols;c++){const x=c*cw+cw*.3;g.fillStyle=q()>.5?'rgba(255,217,138,.55)':'rgba(16,26,38,.8)';
   g.fillRect(x,h-58,cw*.4,54);}
- for(let i=0;i<10;i++){g.save();g.translate(q()*w,h-78+q()*66);g.rotate((q()-.5)*.24); // torn posters
+ for(let i=0;i<2;i++){g.save();g.translate(q()*w,h-78+q()*66);g.rotate((q()-.5)*.24); // torn posters
   g.fillStyle=['#e8e2d8','#ffc928','#f06a52','#8ef6ff'][(q()*4)|0];g.globalAlpha=.55+q()*.4;
   g.fillRect(-9,-13,18,26);g.fillStyle='rgba(20,20,24,.6)';g.fillRect(-7,-9,14,4);g.fillRect(-7,-2,11,3);g.restore();}
  g.globalAlpha=1;
@@ -3081,12 +3149,12 @@ function v7Ikotun(ik,i){
    if(i%3===0)v5Unit(ik,v5TankGeo,v5TankMat,1,1,1,bx+sd*1.6,h+.85,z+2.5);}
   for(const vz of[-8,5])box(ik,.08,.45,9.5,DM.awning[(i+2)%DM.awning.length],sd*8.12,2.32,vz,false); // awning valances, one per shop
   if((i+(sd>0?0:1))%2===0)v7Stall(ik,sd*8.9,sd>0?7.5:-7.5,sd,i); // one extra stall per segment
-  if(i%2===0){const hs=new THREE.Mesh(v5HangGeo,v7IkotunSigns[((i/2|0)+(sd>0?1:0))%4]);
+  if(i%6===0){const hs=new THREE.Mesh(v5HangGeo,v7IkotunSigns[((i/2|0)+(sd>0?1:0))%4]);
    hs.position.set(sd*9.2,4.15,sd>0?-2:2);hs.castShadow=false;ik.add(hs);} // v8-env blade sign clear of the awning, reads whole
   if(i%3===1){const bk=new THREE.Mesh(v7BasketGeo,v5BasketMat); // sacks and basket clutter
    bk.position.set(sd*8,.31,sd>0?3.5:-3.5);bk.castShadow=false;ik.add(bk);
    box(ik,.68,.68,.68,DM.crate,sd*8.05,.34,sd>0?4.6:-4.6,false);}}
- if(i%4===1){const bt=new THREE.Mesh(v7BuntingGeo,v7BuntingMat); // v11-env signboard strip across the market street, same one mesh
+ if(i%12===1){const bt=new THREE.Mesh(v7BuntingGeo,v7BuntingMat); // v11-env signboard strip across the market street, same one mesh
   bt.position.set(0,5.4,-4);bt.castShadow=false;ik.add(bt);}}
 function v7Lekki(lk,i){
  for(const sd of[-1,1]){
@@ -3105,7 +3173,7 @@ function v7Lekki(lk,i){
   const lg=glowSprite(0xffe2a8,2.4,.4);lg.position.set(sd*6.85,5.42,8);lk.add(lg); // v8-env lamp glow
   const pool=new THREE.Mesh(decalGeo,v8PoolMat);pool.rotation.x=-Math.PI/2;pool.scale.set(4.2,6.4,1);
   pool.position.set(sd*6.7,.028,8);pool.renderOrder=1;lk.add(pool);} // v8-env light pool
- if(i%6===2)for(const sd of[-1,1]){const ts=new THREE.Mesh(v5HangGeo,v7TollSigns[sd>0?1:0]);
+ if(i%12===2)for(const sd of[-1,1]){const ts=new THREE.Mesh(v5HangGeo,v7TollSigns[sd>0?1:0]);
   ts.scale.setScalar(1.2);ts.position.set(sd*3.4,5.45,.5);ts.castShadow=false;lk.add(ts);}} // toll lane signs
 function v7Oshodi(os,i){
  for(const sd of[-1,1]){
@@ -3114,15 +3182,14 @@ function v7Oshodi(os,i){
   v5Box(os,.12,3.4,.12,M.dark,sd*9.2,1.7,0); // v8-env centre column, canopy stops floating
   box(os,.1,.5,17,DM.awning[(i+1)%DM.awning.length],sd*8.95,3.18,0,false); // v8-env canopy valance in market colours
   v5Box(os,.09,.09,16.4,v7LampMat,sd*9.05,2.88,0); // v8-env bulb strip under the canopy edge
-  const rb=new THREE.Mesh(v5HangGeo,v7RouteSigns[(i+(sd>0?2:0))%4]); // route board on the canopy
-  rb.position.set(sd*8.72,2.42,0); // v8-env blade sign below the valance, reads whole
-  rb.castShadow=false;os.add(rb);
+  const rb=i%3===0?new THREE.Mesh(v5HangGeo,v7RouteSigns[(i+(sd>0?2:0))%4]):null; // route board on the canopy
+  if(rb){rb.position.set(sd*8.72,2.42,0);rb.castShadow=false;os.add(rb);} // v13 one route board in three
   if(i%3===0)for(const ty of[.2,.56]){const tyre=new THREE.Mesh(v7TyreGeo,M.tyre); // tyre stack
    tyre.rotation.x=Math.PI/2;tyre.position.set(sd*8.3,ty,sd>0?6:-6);
    tyre.castShadow=false;os.add(tyre);}
   if(i%2===1){const bk=new THREE.Mesh(v7BasketGeo,v5BasketMat);
    bk.position.set(sd*8.1,.31,sd>0?-4.5:4.5);bk.castShadow=false;os.add(bk);}}
- if(i%4===0){const sd=i%8<4?-1:1; // shared billboard, far layer
+ if(i%12===0){const sd=i%24<12?-1:1; // v13 sparse billboard, far layer
   const bb=new THREE.Mesh(v7BillGeo,v11Billboards[((i/4|0)+3)%8]);bb.position.set(sd*20.5,9.6,-2); // v11-env NSOS rotation on the existing far board, same mesh
   bb.rotation.y=sd>0?-.3:Math.PI+.3;bb.scale.setScalar(1.12);bb.castShadow=false;os.add(bb);
   v5Box(os,.18,8.2,.18,M.dark,sd*20.5,4.1,-2);}
@@ -3135,10 +3202,10 @@ function v7Island(li,i){
   if((i+(sd>0?1:0))%2===0){const h=30+((i*7)%16),bx=sd>0?44:-38; // second canyon row
    box(li,11,h,14,sd>0?DM.glassTower:M.building2,bx,h/2,(i%3-1)*4,false);
    box(li,.2,.35,14.2,DM.neon[(i+3)%DM.neon.length],sd*(Math.abs(bx)-5.6),h-.6,(i%3-1)*4,false);}
-  if(i%2===0){const ns=new THREE.Mesh(v7NeonGeo,v7NeonSigns[(i+(sd>0?2:0))%4]); // vertical neon
+  if(i%6===0){const ns=new THREE.Mesh(v7NeonGeo,v7NeonSigns[(i+(sd>0?2:0))%4]); // vertical neon
    ns.position.set(sd>0?21.5:-11.05,6.5,sd>0?-4:4); // blade neon facing approaching traffic
    ns.castShadow=false;li.add(ns);}}
- const retail=new THREE.Mesh(v7RetailGeo,v7RetailMat); // lit podium shops, canyon side
+ const retail=new THREE.Mesh(v7RetailGeo,v7RetailMat);retail.visible=i%4===0; // lit podium shops, canyon side
  retail.position.set(-11.08,1.55,(i%3-1)*3);retail.rotation.y=Math.PI/2;
  retail.castShadow=false;li.add(retail);
  box(li,3.2,.32,19,M.concrete,13.2,-.18,0,false); // marina dock platform
@@ -3188,7 +3255,7 @@ segments.forEach((seg,i)=>{
   if(i%2===0){const goodsFront=new THREE.Mesh(v5PlaneGeo,v5GoodsMat); // shelves of goods, alternate segments
   goodsFront.scale.set(2.55,.92,1);goodsFront.position.set(sd*7.38,.56,sz);
   goodsFront.rotation.y=sd>0?-Math.PI/2:Math.PI/2;goodsFront.castShadow=false;ik.add(goodsFront);}
-  if(i%3===0){const sgn=signPlane(['IKOTUN','PURE WATER','MAMA PUT','NO WAHALA','ENTER WITH CHANGE'][((i/3)|0)%5],5.2,1.15,['#7a3b16','#0d4d6e','#7a2d16','#0b5d4f','#142638'][((i/3)|0)%5],'#ffe9b0',92); // v11-env five painted boards in rotation
+  if(i%9===0){const sgn=signPlane(['IKOTUN','PURE WATER','MAMA PUT','NO WAHALA','ENTER WITH CHANGE'][((i/3)|0)%5],5.2,1.15,['#7a3b16','#0d4d6e','#7a2d16','#0b5d4f','#142638'][((i/3)|0)%5],'#ffe9b0',92); // v11-env five painted boards in rotation
    sgn.scale.set(.82,.82,1);sgn.position.set(sd*11.4,4.9,-4);sgn.rotation.y=sd>0?-Math.PI/2:Math.PI/2;ik.add(sgn);} // v8-env board above the awning line, not cropped by it
  }
  if(i%6===3){const zb=new THREE.Mesh(zebraGeo,zebraMat);zb.rotation.x=-Math.PI/2; // v5-env worn zebra crossing
@@ -3199,7 +3266,7 @@ segments.forEach((seg,i)=>{
   box(ik,.08,1.7,3.4,M.glass,sd*8.5,1.35,5,false); // shelter glass back
   box(ik,.5,.12,3.2,DM.crate,sd*8.1,.62,5,false);} // shelter bench
  v7Ikotun(ik,i);envPolesWires(ik,i); // v4-env, v7-env market density
- if(i%8===4)v11HeroBillboard(ik,i%16<8?-1:1,12.6,6.1,[7,5,0][(i/8|0)%3]); // v11-env YES BUILD, NSOS Radio, NSOS Technology over the market roofs
+ if(i%16===4)v11HeroBillboard(ik,i%16<8?-1:1,12.6,6.1,[7,5,0][(i/8|0)%3]); // v11-env YES BUILD, NSOS Radio, NSOS Technology over the market roofs
  if(i%3===1)envTree(ik,(i%6<3?-8.55:8.55),-8.5);
  // --- 3 Lekki Toll: glass towers, toll booths/gantry, manicured palms
  const lk=mk(3);
@@ -3213,7 +3280,7 @@ segments.forEach((seg,i)=>{
   hedge.position.set(sd*8.7,.6,0);hedge.scale.set(1,.62,3.4);hedge.castShadow=true;lk.add(hedge);
  }
  v7Lekki(lk,i); // v7-env glass, hedges, lamps, toll signs
- if(i%8===6)v11HeroBillboard(lk,i%16<8?1:-1,12.8,7.4,[1,4,0][(i/8|0)%3]); // v11-env InsureFlow AI, Samura AI, NSOS Technology above the podium
+ if(i%16===6)v11HeroBillboard(lk,i%16<8?1:-1,12.8,7.4,[1,4,0][(i/8|0)%3]); // v11-env InsureFlow AI, Samura AI, NSOS Technology above the podium
  if(i%6===2){ // toll plaza gantry + booths on the shoulders, barrier arms
   [-7.6,7.6].forEach(x=>{cyl(lk,.18,.18,7.2,M.chrome,x,3.6,0,10);});
   box(lk,16.4,.5,.5,M.chrome,0,7.3,0,false);
@@ -3234,7 +3301,7 @@ segments.forEach((seg,i)=>{
    v5Contact(os,10.4,14.2,bx,z,.02);
    if((i+k+(sd>0?1:0))%3===0)v5Unit(os,v5TankGeo,v5TankMat,1.25,1.25,1.25,bx+sd*1.8,h+1.05,z+3); // rooftop tank
    else if((i+k)%3===1)v5Unit(os,v5BoxGeo,v5AcMat,1.5,.8,1.05,bx-sd*1.6,h+.78,z-3.2); // rooftop AC
-   if(k===0&&i%4===1){const hs=new THREE.Mesh(v5HangGeo,v5HangMats[(i+1+(sd>0?2:0))%4]); // wall sign over the park
+   if(k===0&&i%12===1){const hs=new THREE.Mesh(v5HangGeo,v5HangMats[(i+1+(sd>0?2:0))%4]); // wall sign over the park
     hs.scale.set(1.5,1.5,1);hs.position.set(bx-sd*4.12,3.6,z);hs.rotation.y=sd>0?-Math.PI/2:Math.PI/2;os.add(hs);}}
   parkedDanfo(os,sd*10.8,rnd(-8,2),sd*rnd(.06,.2));
   if(i%2===0)parkedDanfo(os,sd*11.4,rnd(4,10),Math.PI+sd*rnd(.05,.16));
@@ -3242,7 +3309,7 @@ segments.forEach((seg,i)=>{
   const um=new THREE.Mesh(v5ConeGeo,v5TintMat(v5UmbrellaTex,[0xf06a52,0xffc928,0x18b9a8,0x4f86c6,0xe6f2f0][i%5],.8));
   um.scale.set(3.2,.55,3.2);um.rotation.z=sd*.08;
   um.position.set(sd*8.4,2.2,rnd(-6,6));um.castShadow=true;os.add(um); // v5 striped shared umbrella
-  if(i%4===2&&sd===(i%8===2?-1:1)){const bb=new THREE.Mesh(v7BillGeo,v11Billboards[((i-2)/4|0)%8]); // v11-env one hero NSOS board per stretch, alternating side, shared texture
+  if(i%12===2&&sd===(i%24===2?-1:1)){const bb=new THREE.Mesh(v7BillGeo,v11Billboards[((i-2)/4|0)%8]); // v11-env one hero NSOS board per stretch, alternating side, shared texture
    bb.scale.set(.84,.84,1);bb.position.set(sd*15.5,7.3,-3);bb.rotation.y=sd>0?-.36:Math.PI+.36;bb.castShadow=false;os.add(bb); // clear of the canopy, reads whole
    cyl(os,.14,.14,5.4,M.dark,sd*13.5,2.7,-3,8);
    const brace=box(os,.12,4.6,.12,M.dark,sd*13.5,2.6,-1.6,false);brace.rotation.x=.5; // support brace
@@ -3278,7 +3345,7 @@ segments.forEach((seg,i)=>{
   // vertical neon sign on the canyon wall
   const neon=box(li,.22,rnd(4.5,7.5),.9,DM.neon[i%DM.neon.length],sd*(bx-5.35),rnd(5,9),rnd(-8,8),false);
   neon.material=DM.neon[(i+(sd>0?2:0))%DM.neon.length];
-  if(i%2===0){const sgn=signPlane(['LAGOS ISLAND','MARINA','CMS','BROAD ST'][(i/2)%4|0],5.6,1.15,'#1c1440','#8ef6ff',84);
+  if(i%6===0){const sgn=signPlane(['LAGOS ISLAND','MARINA','CMS','BROAD ST'][(i/2)%4|0],5.6,1.15,'#1c1440','#8ef6ff',84);
    sgn.position.set(sd*(bx-5.4),3.4,-5);sgn.rotation.y=sd>0?-Math.PI/2:Math.PI/2;li.add(sgn);}
  }
  if(i%13===3){ // generic cathedral-like tower silhouette, left skyline
@@ -3295,7 +3362,7 @@ segments.forEach((seg,i)=>{
   cyl(li,.05,.05,5.2,M.chrome,bx,2.4,bz+1.2,6);
  }
  v7Island(li,i); // v7-env canyon, neon, marina
- if(i%8===4)v11HeroBillboard(li,-1,13.8,6.8,[3,1,4][(i/8|0)%3]); // v11-env ClinicOS, InsureFlow AI, Samura AI on the canyon wall side, marina stays open
+ if(i%16===4)v11HeroBillboard(li,-1,13.8,6.8,[3,1,4][(i/8|0)%3]); // v11-env ClinicOS, InsureFlow AI, Samura AI on the canyon wall side, marina stays open
  if(i%2===0)envTree(li,-8.8,-6,1.1); // v4-env planter tree, marina side stays open
  if(i%2===1)for(const bz of[-6,2]){const bo=cyl(li,.13,.16,.78,M.dark,8.35,.39,bz,9);bo.castShadow=false; // v5-env marina bollards
   v5Unit(li,v5BoxGeo,M.yellow,.3,.1,.3,8.35,.72,bz);}
@@ -4346,7 +4413,7 @@ function missionProgress(){
  let extra='';
  if(mission.type==='timed')extra=` · ${Math.max(0,timeLeft).toFixed(0)}s left`;
  if(mission.type==='final')extra=` · gaps ${gapMilestones.size}/3`;
- if(mission.type==='coins')extra=` · crashes ${crashes}`;
+ 
  const cp=mission.checkpoints.find(c=>c>distance);
  let next='';
  if(mission.type==='coins')next=`${Math.max(0,mission.target-coinsCollected)} coins to go${cp?` · checkpoint ${cp} m in ${Math.ceil(cp-distance)} m`:''}`;
@@ -4520,8 +4587,7 @@ function v8Checkpoint(cp){ // celebration: twin bursts, score, chime, FOV kick
  v8Sound('checkpoint');
  const timedBonus=mission.type==='timed'&&cp<mission.target;
  if(timedBonus)timeLeft+=8;
- v8ScorePop('CHECKPOINT','+300'+(timedBonus?' · +8s':''),'checkpoint',300);
- toast(timedBonus?`${mission.district} checkpoint +8s`:`${mission.district} · ${cp} m checkpoint`,1);}
+ v8ScorePop('CHECKPOINT','+300'+(timedBonus?' · +8s':''),'checkpoint',300);speed=Math.min(V8_TUNE.topSpeed,speed+2.2);gap=Math.min(42,gap+1.2);}
 function v8Drama(kind,reward=0){ // finish and game-over drama, overlay timing unchanged
  v8Event(kind);
  if(kind==='complete'){
@@ -4756,7 +4822,7 @@ function start(missionId=null){
  // v10 no mission lock: any district starts immediately
  mission=missionId==='free'?null:missionId?MISSIONS.find(m=>m.id===missionId):mission;
  clearPause();closeRadioPanel();clearInput();reset();running=true;setUiState('running');$('overlay').style.display='none';initAudio();if(audio)audio.ctx.resume();if(window.__pilotRadio)window.__pilotRadio.joinFromStart();
- toast(mission?`Mission ${mission.id}: ${mission.name}`:'Free chase');
+ toast(mission?mission.goal:'Free chase. Outrun them.',1);
  v8StartCountdown(); // v8 3-2-1-GO, immediate under reduced motion
 }
 function gameOver(reason){failMission(reason);}
@@ -4788,7 +4854,7 @@ document.querySelectorAll('#touch button').forEach(b=>{ // v12 slick thumb plate
  b.setAttribute('aria-label',{left:'Steer left',right:'Steer right',up:'Boost, hold for speed',down:'Brake'}[k]||k);
  const strength=e=>{if(k!=='left'&&k!=='right')return 0;const r=b.getBoundingClientRect();
   const t=Math.max(0,Math.min(1,(e.clientX-r.left)/Math.max(1,r.width)));
-  const outer=k==='left'?1-t:t;return (k==='left'?-1:1)*(.5+.5*outer);};
+  const outer=k==='left'?1-t:t;return (k==='left'?-1:1)*(.28+.72*Math.pow(outer,1.35));};
  const sync=()=>{keys[k]=held.size>0;b.dataset.pressed=String(held.size>0);
   touchSteer=0;for(const t of touchHeldSets)for(const v of t.held.values())touchSteer+=v;
   touchSteer=Math.max(-1,Math.min(1,touchSteer));};
@@ -4889,8 +4955,8 @@ function animate(){
    const steerTarget=Math.max(-1,Math.min(1,(left?-1:0)+(right?1:0)+touchSteer+dragSteer+flickNow));
    const attacking=Math.abs(steerTarget)>Math.abs(steer)||Math.sign(steerTarget)!==Math.sign(steer);
    steer=THREE.MathUtils.lerp(steer,steerTarget,1-Math.pow(attacking?.00008:.0018,dt)); // v8 fast attack, weighted release
-   const latTarget=steer*(8.5+speed*.16); // v9 responsive steering at cruise
-   v8LatVel+=(latTarget-v8LatVel)*Math.min(1,dt*(attacking?15:10)); // lane change weight, no teleport sideways
+   const latTarget=steer*(7.5+speed*.21); // v9 responsive steering at cruise
+   v8LatVel+=(latTarget-v8LatVel)*Math.min(1,dt*(attacking?18:12)); // lane change weight, no teleport sideways
    player.position.x=THREE.MathUtils.clamp(player.position.x+v8LatVel*dt,-5.35,5.35);
    if(Math.abs(player.position.x)>=5.35)v8LatVel*=.4; // kerb scrubs lateral speed
    player.rotation.z=reducedMotion?-steer*.04:-steer*.13-v8LatVel*.004; // body lean into the lane change
@@ -4928,7 +4994,7 @@ function animate(){
         setTimeout(()=>flashEl.classList.remove('show'),170);}
        if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)try{navigator.vibrate(55);}catch(e){}
        v8ScorePop('CRASH','-100 · auto drive recovering','crash',-100);
-       toast('Crash. Auto drive recovering, steer clear.',2);
+       
        v8LatVel=(player.position.x<c.position.x?-1:1)*5.5; // impact shove, then weight settles it
        player.position.x=THREE.MathUtils.clamp(player.position.x+(player.position.x<c.position.x?-1.1:1.1),-5.35,5.35);
      }
@@ -4941,23 +5007,22 @@ function animate(){
       if(!reducedMotion){v8FovKick=Math.max(v8FovKick,.9);shake=Math.max(shake,.16);}
       v8Sound('near');
       if(c.userData.danfo){nearMiss++; // mission count stays danfo only, honest
-       nearMissStreak=missionTime-lastNearMissAt<6?nearMissStreak+1:1;lastNearMissAt=missionTime;
+       nearMissStreak=missionTime-lastNearMissAt<7?nearMissStreak+1:1;lastNearMissAt=missionTime;
        const bonus=Math.min(1.1,.5+.15*(nearMissStreak-1));gap=Math.min(42,gap+bonus);
-       const points=150*nearMissStreak;
-       v8ScorePop('NEAR MISS','+'+points+(nearMissStreak>1?' · streak '+nearMissStreak:''),'near',points);
+       const tier=lat<2.45?3:lat<3.15?2:1;const points=Math.min(450,(tier===3?250:tier===2?150:60)+50*Math.min(4,nearMissStreak-1));
+       v8ScorePop(tier===3?'GRAZE':'NEAR MISS','+'+points+(nearMissStreak>1?' · streak '+nearMissStreak:''),'near',points);
        const label=`Danfo near-miss ${nearMiss}${mission?.type==='nearmiss'?' / '+mission.target:''}${nearMissStreak>1?' · streak '+nearMissStreak:''} · gap +${bonus.toFixed(1)} m`;
-       if(currentDistrict===4){pilotHeroShout('WAKA JEJE!');toast('Conductor: WAKA JEJE! '+label,2);}else toast(label,2);
+       if(currentDistrict===4)pilotHeroShout('WAKA JEJE!');
       }else{ // close pass on ordinary traffic: smaller score, small gap reward
        gap=Math.min(42,gap+.25);
-       v8ScorePop('CLOSE PASS','+60 · gap +0.3 m','near',60);
-       toast('Close pass. Gap +0.3 m.',2);
+       v8ScorePop('CLOSE PASS','+60','near',60);
       }}}}
    for(const coin of coins){coin.position.z+=speed*dt;
      if(coin.visible&&!coin.userData.collected){
       coin.rotation.y+=dt*(coin.userData.v8Magnet?11:4);
       const dx=player.position.x-coin.position.x,dz=coin.position.z-player.position.z;
       // v8 magnet: coins in a fair window curve into the car, then pop
-      coin.userData.v8Magnet=dz>-15&&dz<2.5&&Math.abs(dx)<3.4;
+      const magR=v8CoinCombo>=6?3.4:v8CoinCombo>=3?2.6:1.9;coin.userData.v8Magnet=dz>-(v8CoinCombo>=6?15:v8CoinCombo>=3?13:11)&&dz<2.5&&Math.abs(dx)<magR;
       if(coin.userData.v8Magnet&&!reducedMotion){
        const pull=Math.min(1,dt*(4.5+Math.max(0,1-Math.abs(dz)/15)*7));
        coin.position.x+=dx*pull;
@@ -4971,11 +5036,10 @@ function animate(){
      }
      if(!coin.userData.collected&&coin.visible&&Math.abs(coin.position.z-player.position.z)<2.4&&Math.abs(coin.position.x-player.position.x)<1.5){
       coin.userData.collected=true;coin.visible=false;coinsCollected++;
-      v8CoinCombo=missionTime-v8LastCoinAt<4?v8CoinCombo+1:1;v8LastCoinAt=missionTime;
+      v8CoinCombo=missionTime-v8LastCoinAt<5?v8CoinCombo+1:1;v8LastCoinAt=missionTime;
       pilotBurst(coin.position.x,1.25,coin.position.z,0xffc928);
       v8Sound('coin',v8CoinCombo);
-      v8ScorePop('PROOF COIN','+50'+(v8CoinCombo>1?' · combo '+v8CoinCombo:''),'coin',50);
-      toast(`Proof coin ${coinsCollected}${mission?.type==='coins'?' / '+mission.target:''}`);}
+      const coinPts=50*Math.min(4,v8CoinCombo);if(v8CoinCombo>=3||coinsCollected%5===0)v8ScorePop('COIN STREAK','+'+coinPts+' · x'+Math.min(4,v8CoinCombo),'coin',coinPts);else v8Score+=coinPts;}
      if(coin.position.z>24){coin.userData.collected=false;coin.userData.v8Magnet=false;coin.scale.setScalar(1);coin.position.z=-rnd(180,420);coin.position.x=[-4.3,0,4.3][Math.random()*3|0];}}
    checkpointGates.forEach((g,i)=>{const cp=mission?.checkpoints[i];if(cp){g.position.z=-(cp-distance);g.visible=g.position.z>-(scene.fog.far+6)&&g.position.z<32;}}); // v8 gate cull
    updateObjective();checkMission();
@@ -5045,7 +5109,7 @@ function animate(){
   camera.rotation.z+=v8Cam.roll; // v8 steer lean and crash roll
   const baseFov=portrait||shortWide?64:60;
   v8FovKick=Math.max(0,v8FovKick-dt*3.2);
-  const targetFov=baseFov+(reducedMotion?0:THREE.MathUtils.clamp((speed-24)*.18,0,4.5)+v8FovKick); // v11 subtle speed FOV
+  const targetFov=baseFov+(reducedMotion?0:THREE.MathUtils.clamp((speed-23)*.24,0,6)+v8FovKick); // v11 subtle speed FOV
   if(Math.abs(camera.fov-targetFov)>.02){
    camera.fov+=(targetFov-camera.fov)*(reducedMotion?1:Math.min(1,dt*2.6));
    camera.updateProjectionMatrix();}

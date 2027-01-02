@@ -142,3 +142,13 @@ Bolaji feedback: make the control bottom thumbside and slick, no AI slop. Produc
 - Every control at least 96 by 96 px on 390 and 360 phones, BRAKE included. Analog steering from thumb position, instant pointer response, multi-touch, reduced motion drops press travel.
 - Verified smoke-v12 55 of 55 hard checks, Mission 2, billboards, radio auto-pause, multi-touch LEFT plus BOOST steering left, brake, pause, retry, zero console errors beyond sandbox radio network.
 - Not tested yet: real thumb feel and frame rate on a phone, radio audible on phone network.
+
+## v13 declutter plus fun UX (preview only)
+
+Bolaji feedback: screen full of stickers, reduce and make the game more fun with great UX. Production stays v5 until separate exact approval to merge and deploy.
+
+- Run screen: one objective line, small radio icon, pause, plain speed number, four thumb plates. Distance hidden, police gap only in danger, toasts only for state changes, score pops sparse.
+- World: baked facade words removed, shop signs and posters cut hard, NSOS billboards sparse one per long stretch and still readable.
+- Fun: gentle touch steering curve, tiered near-miss graze rewards, earned coin magnet, coin combo up to 4x, checkpoint speed and gap relief.
+- Verified smoke-v13 55 of 55 hard checks, desktop and mobile 390 and 360, Mission 2, controls, billboard, radio auto-pause, zero console errors beyond sandbox radio network.
+- Not tested yet: phone frame rate, thumb feel, radio audible on a real phone.
