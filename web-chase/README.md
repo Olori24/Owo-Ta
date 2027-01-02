@@ -111,3 +111,13 @@ Bolaji feedback: bottom buttons too small, acceleration difficult. Production st
 - Easier start and police: start speed 21 m/s, wider early police discount, softer gap closing, bounded crash loss, responsive steering.
 - Drive hint at GO explains auto drive for the first seconds. Radio auto-pause preserved.
 - Not tested yet: phone frame rate, real thumb feel, radio audible on a real phone, police fairness in human hands. Headless smoke-v9 desktop and mobile touch passed after hint timing fix, zero console errors beyond sandbox radio network.
+
+## v10 mobile fix (preview only)
+
+Bolaji feedback: Mission 2 was not playing and key buttons still very small on mobile. Production stays v5 until separate exact approval to merge and deploy.
+
+- Root cause: Mission 2 was locked and disabled until Mission 1 completion, and its card sat mostly offscreen in the sideways snap row. All five districts are now open, stars and bank still progress, and phone mission select is a two-column grid with Mission 1 and Mission 2 fully visible, each card labelled PLAY.
+- Truly huge thumb controls in two zones: LEFT and RIGHT bottom-left, BRAKE stacked over BOOST bottom-right. Measured 104 by 112 px at 390 by 844 and 98 by 108 px at 360 by 800, labels 17 to 18 px, safe-area aware, pointer capture for multi-touch steer plus boost, no scroll or zoom steal.
+- Auto drive preserved. Radio auto-pause preserved.
+- Verified headless smoke-v10 26 of 26 at 390 by 844 and 360 by 800 with real touch taps, no unlock shortcut: Mission 2 starts after countdown, objective shows coins, car auto drives and collects a proof coin, multi-touch steers while boosting, radio pauses, Mission 1 still starts, zero console errors beyond sandbox radio network.
+- Not tested yet: phone frame rate, real thumb feel, radio audible on a real phone, police fairness in human hands.

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>OWO TÀ: Lagos Chase</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#142638;font-family:Inter,system-ui,Arial,sans-serif;color:#fff0d2}
@@ -699,6 +699,49 @@ body[data-state="running"] #radioPanel,body[data-state="paused"] #radioPanel{bot
  .touchGroup button[data-k="up"]{width:84px;min-width:84px;height:90px;min-height:90px}
 }
 @media(prefers-reduced-motion:reduce){#driveHint{transition:none}.touchGroup button[data-pressed="true"]{transform:none}}
+
+/* v10 mobile fix: Bolaji 05:45, Mission 2 was locked offscreen and buttons still small.
+   Two thumb zones: LEFT/RIGHT bottom-left, BRAKE stacked over BOOST bottom-right.
+   Every target at least 96 CSS px wide on 360-390px phones, labels 17px. */
+html,body{overscroll-behavior:none}
+#touch{touch-action:none;-webkit-touch-callout:none}
+body[data-state="running"] #touch{display:flex}
+@media(max-width:820px){
+ #touch{left:calc(8px + var(--safeL));right:calc(8px + var(--safeR));
+  bottom:calc(10px + var(--safeB));align-items:flex-end;gap:10px}
+ .touchGroup{gap:10px;align-items:flex-end}
+ .touchGroup:last-child{flex-direction:column;align-items:stretch}
+ .touchGroup button{width:104px;min-width:104px;height:112px;min-height:112px;
+  border-radius:28px;gap:5px;padding:10px 4px;border-width:3px;
+  touch-action:none;-webkit-tap-highlight-color:transparent}
+ .touchGroup button svg{width:44px;height:44px}
+ .touchGroup button span{font-size:17px;letter-spacing:.08em}
+ .touchGroup button[data-k="down"]{width:104px;min-width:104px;height:88px;min-height:88px}
+ .touchGroup button[data-k="up"]{width:104px;min-width:104px;height:112px;min-height:112px}
+ .touchGroup button[data-k="up"] span{font-size:18px}
+ body[data-state="running"] .hudSpeed{bottom:calc(228px + var(--safeB));width:76px;height:76px}
+ body[data-state="running"] #radioWrap,body[data-state="paused"] #radioWrap{bottom:calc(228px + var(--safeB))}
+ body[data-state="running"] #radioPanel,body[data-state="paused"] #radioPanel{bottom:calc(292px + var(--safeB));max-height:46dvh}
+ #driveHint{top:calc(196px + var(--safeT))}
+ /* mission select: two full cards per row, Mission 2 visible without sideways scroll */
+ .missions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0 0;width:100%;
+  padding:2px 0 12px;overflow:visible;
+  -webkit-mask-image:none;mask-image:none}
+ .mission{flex:none;max-width:none;min-width:0!important;width:auto;min-height:172px}
+ .mission:last-child{grid-column:span 2;min-height:132px}
+ .mArt{height:46px}
+ .mission .mName{font-size:16px}
+ .mission .mState{font-size:12.5px}
+ .mission.nextUp .mState{margin:7px 12px 12px}
+}
+@media(max-width:379px){
+ #touch{left:calc(6px + var(--safeL));right:calc(6px + var(--safeR));gap:8px}
+ .touchGroup{gap:8px}
+ .touchGroup button{width:98px;min-width:98px;height:108px;min-height:108px}
+ .touchGroup button[data-k="down"]{width:98px;min-width:98px;height:86px;min-height:86px}
+ .touchGroup button[data-k="up"]{width:98px;min-width:98px;height:108px;min-height:108px}
+ .mission{flex-basis:auto}
+}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head><body data-state="menu">
@@ -2605,8 +2648,9 @@ const MISSIONS=[
  {id:4,name:'Oshodi Chaos',district:'Oshodi',goal:'8 danfo near-misses',type:'nearmiss',target:8,reward:175,traffic:13,police:27,checkpoints:[400,900]},
  {id:5,name:'Lagos Island Final',district:'Lagos Island',goal:'2,000 m + gap milestones 20/28/36 m',type:'final',target:2000,reward:300,traffic:14,police:28,checkpoints:[500,1000,1500,2000]},
 ];
-let progress={unlocked:1,stars:{},bank:0};
+let progress={unlocked:5,stars:{},bank:0};
 try{progress={...progress,...JSON.parse(localStorage.getItem('owoTaProgress')||'{}')}}catch(e){}
+progress.unlocked=5; // v10 all districts open, stars and bank still progress
 function saveProgress(){try{localStorage.setItem('owoTaProgress',JSON.stringify(progress))}catch(e){}}
 let mission=null,coinsCollected=0,nearMiss=0,crashes=0,missionTime=0,timeLeft=0,checkpointsHit=new Set(),gapMilestones=new Set(),missionDone=false;
 // proof coins pool
@@ -3579,11 +3623,10 @@ function updateObjective(){ // v7: no per-frame DOM writes when nothing readable
  if(hitKey!==lastObjTicks){lastObjTicks=hitKey;[...box.children].forEach((el,i)=>el.classList.toggle('hit',!!ticks[i]?.hit));hudWrites++;}
 }
 function renderMissions(){
- const nextUp=MISSIONS.find(m=>m.id<=progress.unlocked&&!(progress.stars[m.id]>0))||MISSIONS[Math.min(5,progress.unlocked)-1];
- $('missionGrid').innerHTML=MISSIONS.map(m=>{const locked=m.id>progress.unlocked,stars=progress.stars[m.id]||0;
-  const state=locked?`Locked. Complete Mission ${m.id-1} to unlock.`:
-   m.id===nextUp.id&&stars===0?'Next up. Tap to start.':
-   stars>0?'Cleared. Tap to replay for more stars.':'Unlocked. Tap to start.';
+ const nextUp=MISSIONS.find(m=>!(progress.stars[m.id]>0))||MISSIONS[0]; // v10 every mission playable
+ $('missionGrid').innerHTML=MISSIONS.map(m=>{const locked=false,stars=progress.stars[m.id]||0; // v10 no locked missions
+  const state=m.id===nextUp.id&&stars===0?'▶ PLAY · Next up, tap to start':
+   stars>0?'▶ PLAY · Cleared, replay for stars':'▶ PLAY · Tap to start';
   const lockIcon=locked?'<span class="mLock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2" fill="currentColor"/><path d="M9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>':'';
   return `<button class="mission ${locked?'locked':''}${m.id===nextUp.id&&stars===0?' nextUp':''}${stars>0?' cleared':''}" data-mission="${m.id}" ${locked?'disabled':''} aria-label="Mission ${m.id}, ${m.name}, ${m.district}. Goal: ${m.goal}. Reward ${m.reward} plus proof coins on completion. ${stars} of 3 stars. ${state}"><span class="mArt mArt${m.id}" aria-hidden="true"><svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 40 V24 h20 V12 h16 v12 h12 V6 h18 v18 h14 V16 h16 v8 h12 V10 h20 v14 h14 V18 h16 v6 h12 V14 h18 v26 Z"/></svg><span class="mNum">${m.id}</span>${lockIcon}</span><span class="mDistrict">Mission ${m.id} · ${m.district}</span><span class="mName">${m.name}</span><span class="mGoal">${m.goal}</span><span class="mMeta"><span class="mReward">${m.reward}+ coins</span><span class="stars" aria-hidden="true">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</span></span><span class="mState">${state}</span></button>`}).join('');
  const pb=$('primaryBtn');
@@ -3592,11 +3635,11 @@ function renderMissions(){
   pb.onclick=()=>start(nextUp.id);}
  document.querySelectorAll('[data-mission]').forEach(b=>{b.onclick=()=>start(+b.dataset.mission);
   const preview=()=>applyDistrict(+b.dataset.mission);b.onmouseenter=preview;b.onfocus=preview;});
- $('bank').textContent=`Banked ${progress.bank} proof coins · Unlocked ${progress.unlocked} / 5 · Coins bank on completion`;
+ $('bank').textContent=`Banked ${progress.bank} proof coins · All 5 districts open · Coins bank on completion`;
 }
-function showMissions(title='Choose your Lagos mission',text='Complete missions to unlock the next district. Free chase stays open anytime.'){
+function showMissions(title='Choose your Lagos mission',text='All five districts are open. Tap any mission card to play it now. Free chase stays open anytime.'){
  running=false;mission=null;clearPause();closeRadioPanel();setUiState('menu');resetHud();lastObjKey='';$('objLabel').textContent='Mission';$('objText').textContent='Choose a mission';$('objFill').style.transform='scaleX(0)';$('objBar').setAttribute('aria-valuenow','0');$('objNext').textContent='Pick a mission below to start.';$('objTicks').innerHTML='';$('objTicks').dataset.key='';$('ovTitle').textContent=title;$('ovText').textContent=text;
- $('missionGrid').style.display='flex';$('startBtn').textContent='Free chase';$('startBtn').className='ghost';$('primaryBtn').style.display='';$('runStats').hidden=true;$('ovEyebrow').textContent='OWO TÀ · LAGOS CHASE';$('nextBtn').style.display='none';$('missionsBtn').style.display='none';
+ $('missionGrid').style.display='';$('startBtn').textContent='Free chase'; // v10 CSS owns grid on phone, flex on desktop$('startBtn').className='ghost';$('primaryBtn').style.display='';$('runStats').hidden=true;$('ovEyebrow').textContent='OWO TÀ · LAGOS CHASE';$('nextBtn').style.display='none';$('missionsBtn').style.display='none';
  renderMissions();$('overlay').style.display='grid';
 }
 function completeMission(){
@@ -3957,7 +4000,7 @@ function reset(){
  updateObjective();
 }
 function start(missionId=null){
- if(missionId&&missionId!=='free'&&missionId>progress.unlocked){showMissions('Mission locked','Complete the previous Lagos district first.');return;}
+ // v10 no mission lock: any district starts immediately
  mission=missionId==='free'?null:missionId?MISSIONS.find(m=>m.id===missionId):mission;
  clearPause();closeRadioPanel();clearInput();reset();running=true;setUiState('running');$('overlay').style.display='none';initAudio();if(audio)audio.ctx.resume();if(window.__pilotRadio)window.__pilotRadio.joinFromStart();
  toast(mission?`Mission ${mission.id}: ${mission.name}`:'Free chase');
@@ -3992,7 +4035,7 @@ document.querySelectorAll('#touch button').forEach(b=>{ // v7 unified touch butt
  b.setAttribute('aria-label',{left:'Steer left',right:'Steer right',up:'Boost, hold for speed',down:'Brake'}[k]||k);
  const sync=()=>{keys[k]=held.size>0;b.dataset.pressed=String(held.size>0);};
  touchHeldSets.push({held,sync});
- b.addEventListener('pointerdown',e=>{e.preventDefault();held.add(e.pointerId);sync();
+ b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}held.add(e.pointerId);sync();
   if(!running&&$('overlay').style.display==='none')start(mission?mission.id:null);});
  const off=e=>{e.preventDefault();held.delete(e.pointerId);sync();};
  b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);
@@ -4001,6 +4044,7 @@ document.querySelectorAll('#touch button').forEach(b=>{ // v7 unified touch butt
   const r=b.getBoundingClientRect();
   if(e.clientX<r.left-14||e.clientX>r.right+14||e.clientY<r.top-14||e.clientY>r.bottom+14)off(e);});
  b.addEventListener('contextmenu',e=>e.preventDefault());
+ b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 });
 $('pauseBtn').onclick=()=>togglePause();
 $('muteBtn').onclick=()=>toggleMute();
@@ -4765,6 +4809,6 @@ window.__pilotRadio = {
   refresh: radioRefresh
 };
 window.__pilot={characters:'v8',v8:{elements:v8Elements,camera:v7Cam,roll:()=>v8Cam.roll,meshCount:o=>{let n=0;o.traverse(x=>{if(x.isMesh)n++;});return n;}},v7:{elements:v7Elements,camera:v7Cam},radio:window.__pilotRadio,crew:pilotCrew,people:pilotPeople,police:pilotPolice,bursts:burstPool,reducedMotion,pilotBurst,v4:{dust:v4Dust,elements:v4Elements},v5:{elements:v5Elements,exhaust:v5Exhaust,streaks:v5SpeedStreaks,headPool:v5HeadPool},hero:pilotHero,heroConductor,heroDriver,heroPassengers,heroBoard,pilotHeroShout,get heroPhrase(){return heroPhrase},get heroLastShout(){return heroLastShout}};
-window.__owoTa={scene,renderer,player,police,traffic,coins,start,applyVersion,applyDistrict,showMissions,completeMission,pauseGame,resumeGame,togglePause,toggleMute,effectivePolice,V7_TUNE,V8_TUNE,v8Sound,MISSIONS,DISTRICTS,get v8Perf(){return v8PerfStats},v9:{autoDrive:true,cruise:V8_TUNE.cruise,topSpeed:V8_TUNE.topSpeed},v8ForceSurge(){v8SurgePhase='idle';v8SurgeTimer=0;v8SurgeValue=0;},v8SkipCountdown(){if(pauseReason==='start'){v8StartStep=0;paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');}},get progress(){return progress},get state(){return{running,paused,pauseReason,muted,dragSteer,dragThrottle,flickSteer,flickThrottle,steer,recoveryTimer,nearMissStreak,gapState:lastGapWarnLevel,distance,speed,gap,gapRate,policeTarget:effectivePolice(),policeBase:mission?mission.police:24,
+window.__owoTa={scene,renderer,player,police,traffic,coins,start,applyVersion,applyDistrict,showMissions,completeMission,pauseGame,resumeGame,togglePause,toggleMute,effectivePolice,V7_TUNE,V8_TUNE,v8Sound,MISSIONS,DISTRICTS,get v8Perf(){return v8PerfStats},v9:{autoDrive:true,cruise:V8_TUNE.cruise,topSpeed:V8_TUNE.topSpeed},v10:{allMissionsOpen:true,bigThumbControls:true},v8ForceSurge(){v8SurgePhase='idle';v8SurgeTimer=0;v8SurgeValue=0;},v8SkipCountdown(){if(pauseReason==='start'){v8StartStep=0;paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');}},get progress(){return progress},get state(){return{running,paused,pauseReason,muted,dragSteer,dragThrottle,flickSteer,flickThrottle,steer,recoveryTimer,nearMissStreak,gapState:lastGapWarnLevel,distance,speed,gap,gapRate,policeTarget:effectivePolice(),policeBase:mission?mission.police:24,
  v8:{score:v8Score,coinCombo:v8CoinCombo,surgePhase:v8SurgePhase,surgeValue:v8SurgeValue,startStep:v8StartStep,latVel:v8LatVel,lastEvent:v8LastEvent,eventCounts:{...v8EventCounts},lastSound:v8LastSound,behaviours:traffic.map(c=>c.userData.v8Behaviour||null)},renderCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,pixelRatio:renderer.getPixelRatio(),hudWrites,frames:frameCount,version,mission:mission?.id||null,district:currentDistrict,coinsCollected,nearMiss,crashes,timeLeft,checkpoints:[...checkpointsHit],gapMilestones:[...gapMilestones]}},setState(patch){if(patch.score!==undefined)v8Score=patch.score;if(patch.speed!==undefined)speed=patch.speed;if(patch.recoveryTimer!==undefined)recoveryTimer=patch.recoveryTimer;if(patch.distance!==undefined)distance=patch.distance;if(patch.coinsCollected!==undefined)coinsCollected=patch.coinsCollected;if(patch.nearMiss!==undefined)nearMiss=patch.nearMiss;if(patch.gap!==undefined)gap=patch.gap;if(patch.timeLeft!==undefined)timeLeft=patch.timeLeft;updateObjective();checkMission();}};
 </script></body></html>
