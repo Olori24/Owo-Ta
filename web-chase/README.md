@@ -101,3 +101,13 @@ Bolaji rated the v7 preview 4/10. This branch now carries v8 for phone playtest.
 - Performance: sibling static-mesh instancing and tighter culling. Integrated headless smoke 59 of 59, desktop render calls 1,197 to 1,899 by district, mobile Ikotun 1,339 at pixel ratio 1.35.
 - Radio: real NSOS Radio synchronized HLS preserved, honest Connecting, Reconnecting and Stream error states, auto-pause while the panel is open.
 - Not tested yet: phone frame rate, radio audible proof on a real phone and normal network, Safari native HLS, police fairness in human hands.
+
+## v9 control fix (preview only)
+
+Bolaji feedback: bottom buttons too small, acceleration difficult. Production stays v5 until separate exact approval to merge and deploy.
+
+- Bottom touch buttons much larger and labelled LEFT, RIGHT, BRAKE and BOOST. At 390 by 844: LEFT and RIGHT 80 by 84 px, BRAKE 76 by 80 px, BOOST 90 by 92 px, safe-area aware, radio and speed dial clear above them.
+- Auto drive default: car pulls itself to 27.5 m/s cruise with no pedal held. Hold BOOST for extra speed to 38 m/s, BRAKE to slow. Keyboard W boosts, S brakes, A/D steer.
+- Easier start and police: start speed 21 m/s, wider early police discount, softer gap closing, bounded crash loss, responsive steering.
+- Drive hint at GO explains auto drive for the first seconds. Radio auto-pause preserved.
+- Not tested yet: phone frame rate, real thumb feel, radio audible on a real phone, police fairness in human hands. Headless smoke-v9 desktop and mobile touch passed after hint timing fix, zero console errors beyond sandbox radio network.

@@ -669,6 +669,36 @@ body[data-state="complete"] #controlsHint,body[data-state="gameover"] #controlsH
 @media(forced-colors:active){
  .mission,.btnrow button,#radioBtn,#pauseBtn,#muteBtn{border:1px solid ButtonText}
 }
+
+/* v9 controls: Bolaji feedback, bottom buttons much larger, auto drive */
+#touch{left:calc(10px + var(--safeL));right:calc(10px + var(--safeR));bottom:calc(12px + var(--safeB));align-items:flex-end}
+.touchGroup{gap:12px;align-items:flex-end}
+.touchGroup button{width:80px;height:84px;min-width:80px;min-height:84px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border:2px solid rgba(227,185,89,.85);background:rgba(4,18,13,.82);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.touchGroup button svg{width:34px;height:34px;flex:none}
+.touchGroup button span{font-size:11px;line-height:1;font-weight:1000;letter-spacing:.12em}
+.touchGroup button[data-k="down"]{width:76px;min-width:76px;height:80px;min-height:80px;border-color:rgba(255,107,94,.9)}
+.touchGroup button[data-k="up"]{width:90px;min-width:90px;height:92px;min-height:92px;background:rgba(227,185,89,.92);color:var(--ink);border-color:#ffe2a0}
+.touchGroup button[data-k="up"] span{font-size:13px}
+.touchGroup button[data-pressed="true"]{background:#fff0d2;color:var(--ink);transform:scale(.97)}
+#driveHint{position:fixed;left:50%;transform:translateX(-50%);top:calc(150px + var(--safeT));z-index:9;max-width:min(92vw,520px);padding:9px 16px;border-radius:999px;background:rgba(4,18,13,.84);border:1px solid rgba(127,227,177,.75);color:#f6f0df;font-size:13px;font-weight:800;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s ease}
+#driveHint.show{opacity:1}
+body[data-state="running"] .hudSpeed{bottom:calc(118px + var(--safeB))}
+body[data-state="running"] #radioWrap,body[data-state="paused"] #radioWrap{bottom:calc(118px + var(--safeB))}
+body[data-state="running"] #radioPanel,body[data-state="paused"] #radioPanel{bottom:calc(182px + var(--safeB))}
+@media(max-width:700px){
+ .hudSpeed{width:82px;height:82px;right:calc(12px + var(--safeR));bottom:calc(118px + var(--safeB))}
+ body[data-state="running"] #radioWrap,body[data-state="paused"] #radioWrap{bottom:calc(118px + var(--safeB))}
+ body[data-state="running"] #radioPanel,body[data-state="paused"] #radioPanel{bottom:calc(182px + var(--safeB));max-height:52dvh}
+ #driveHint{top:calc(196px + var(--safeT));font-size:12.5px;white-space:normal;width:min(88vw,420px)}
+}
+@media(max-width:379px){
+ #touch{left:calc(6px + var(--safeL));right:calc(6px + var(--safeR))}
+ .touchGroup{gap:8px}
+ .touchGroup button{width:76px;min-width:76px;height:82px;min-height:82px}
+ .touchGroup button[data-k="down"]{width:72px;min-width:72px;height:78px;min-height:78px}
+ .touchGroup button[data-k="up"]{width:84px;min-width:84px;height:90px;min-height:90px}
+}
+@media(prefers-reduced-motion:reduce){#driveHint{transition:none}.touchGroup button[data-pressed="true"]{transform:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head><body data-state="menu">
@@ -697,11 +727,12 @@ body[data-state="complete"] #controlsHint,body[data-state="gameover"] #controlsH
 <h2 id="ovTitle">Lagos no dey wait.</h2>
 <p id="ovText">Outrun the police across the bridge. Dodge danfo traffic, keep your speed up, and do not let them close the gap.</p>
 <div id="runStats" hidden></div><div class="btnrow"><button id="primaryBtn" type="button">Start Mission 1</button><button id="startBtn" class="ghost">Free chase</button><button id="nextBtn" class="ghost" style="display:none">Next mission</button><button id="missionsBtn" class="ghost" style="display:none">Missions</button></div><div id="missionGrid" class="missions" aria-label="Choose a mission"></div><div class="v8Meta"><p id="bank" class="keys"></p><div class="v8Foot">BUILD <span id="ver">6 / 6</span> · NSOS TECHNOLOGY</div></div>
-<p class="keys" id="controlsHint">Arrow keys or A/D steer · W accelerate · S brake · Drag to steer · P or Esc pause · M mute · R restart · Shift+R radio</p>
+<p class="keys" id="controlsHint">Auto drive is on. Big LEFT and RIGHT buttons steer. Hold BOOST for speed, BRAKE to slow. Keys: A/D steer, W boost, S brake, P pause, Shift+R radio.</p>
 </div></div>
-<div id="touch">
- <div class="touchGroup"><button data-k="left" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 4 7 12 15 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-k="right" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 4 17 12 9 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
- <div class="touchGroup"><button data-k="down" aria-label="Brake"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 9 12 17 20 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-k="up" aria-label="Accelerate"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 15 12 7 20 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div id="driveHint" role="status">Auto drive on. Steer with LEFT and RIGHT. Hold BOOST for speed.</div>
+<div id="touch" aria-label="Driving controls">
+ <div class="touchGroup"><button data-k="left" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 4 7 12 15 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LEFT</span></button><button data-k="right" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 4 17 12 9 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>RIGHT</span></button></div>
+ <div class="touchGroup"><button data-k="down" aria-label="Brake"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 9 12 17 20 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>BRAKE</span></button><button data-k="up" aria-label="Boost, hold for speed"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 15 12 7 20 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>BOOST</span></button></div>
 </div>
 <div id="radioWrap" data-state="ready">
  <section id="radioPanel" hidden aria-label="NSOS Radio panel">
@@ -3653,7 +3684,7 @@ const debugTelemetry=new URLSearchParams(location.search).has('debug');
 // 350 m capped by mission, high-gap pressure stops cap camping, low-gap and
 // post-crash closing are softened so one mistake is recoverable.
 const V7_TUNE={cruise:22,topSpeed:36,accel:10,brake:13,startSpeed:19,
- earlyDiscount:3.6,earlyDistance:300,rampStart:350,rampPer:500,
+ earlyDiscount:5,earlyDistance:450,rampStart:450,rampPer:650,
  rampCapBase:1.75,rampCapPerMission:.45,freeRampCap:2.2,
  gapFactor:.30,lowGapSoft:.6,highGapFrom:30,highGapPressure:.6,
  crashSpeedKeep:.62,crashSpeedFloor:13,crashGapPenalty:4.5,crashGapFloor:6,
@@ -3664,12 +3695,12 @@ const V7_TUNE={cruise:22,topSpeed:36,accel:10,brake:13,startSpeed:19,
 // every mission, high-gap pressure 1.25 so full throttle settles at a
 // 37 to 41 m gap instead of camping the 42 m cap, and a police surge that
 // is warned 2 s ahead, only after 400 m, never when the gap is under 10 m.
-const V8_TUNE={cruise:22.5,topSpeed:41,startSpeed:15,minSpeed:9,
- accelLow:13.5,accelHigh:5,accelTaperFrom:18,brake:15,
+const V8_TUNE={cruise:27.5,topSpeed:38,startSpeed:21,minSpeed:10,autoDrive:true,
+ accelLow:10.5,accelHigh:4,accelTaperFrom:24,brake:16,
  earlyDiscount:3.6,earlyDistance:300,rampStart:350,rampPer:500,
  rampCapBase:1.75,rampCapPerMission:.45,freeRampCap:2.2,
- gapFactor:.32,lowGapSoft:.7,highGapFrom:30,highGapPressure:1.25,
- crashSpeedKeep:.58,crashSpeedFloor:14,crashGapPenalty:4,crashGapFloor:6.5,
+ gapFactor:.26,lowGapSoft:.45,highGapFrom:32,highGapPressure:.8,
+ crashSpeedKeep:.68,crashSpeedFloor:17,crashGapPenalty:3,crashGapFloor:8,
  crashCool:1.4,recoverySeconds:3,recoveryAccelBonus:5,recoveryCloseSoft:.55,
  surgeValue:1.2,surgeWarnSeconds:2,surgeSeconds:4,surgeRestSeconds:22,
  countdownStepSeconds:.55};
@@ -3767,8 +3798,9 @@ function v8TrafficUpdate(c,dt){
  c.rotation.x=pitch;
  u.speed=u.v8BaseSpeed*factor;
  u.v8LastX=c.position.x;}
+function showDriveHint(){const dh=$('driveHint');if(!dh)return;dh.classList.add('show');clearTimeout(window.__driveHintTimer);window.__driveHintTimer=setTimeout(()=>dh.classList.remove('show'),8000);}
 function v8StartCountdown(){ // 3-2-1-GO, wall clock capped per frame so slow devices are not stuck
- if(reducedMotion){toast('Go!');v8Event('go');return;}
+ if(reducedMotion){toast('Go!');v8Event('go');showDriveHint();return;}
  paused=true;pauseReason='start';v8StartStep=3;v8StartTimer=0;v8StartLastAt=performance.now();
  const cd=$('countdown');cd.hidden=false;cd.classList.remove('go');cd.textContent='3';
  v8Sound('count');v8Event('countdown');}
@@ -3784,7 +3816,7 @@ function v8CountdownTick(dt,up){
  cd.textContent='GO';cd.classList.add('go');
  if(up)speed=Math.min(V8_TUNE.topSpeed,speed+1.5); // held throttle launches
  if(!reducedMotion)v8FovKick=Math.max(v8FovKick,2);
- v8Sound('go');v8Event('go');toast('Go!');
+ v8Sound('go');v8Event('go');toast('Go!');showDriveHint();
  setTimeout(()=>{cd.hidden=true;cd.classList.remove('go');},460);}
 function v8PerfInit(){ // sibling static-mesh instancing inside segments, cars, gates
  // Only siblings sharing parent, geometry, material, shadow flags and
@@ -3833,10 +3865,10 @@ function pickTrafficLane(z,self){ // v7: recycle into the clearest lane, never a
  return best+rnd(-.35,.35);}
 const hudEls={score:$('score'),speed:$('speed'),gap:$('gap'),gapWarn:$('gapWarn'),speedfx:$('speedfx'),telemetry:$('telemetry')};
 let lastHudScore='',lastHudSpeed='',lastHudGap='',lastSpeedFx=-1,lastGapWarnLevel='';
-const GAP_WARN_TEXT={closing:'Police closing. Hold accelerate to open the gap.',
- danger:'Police close. Accelerate now and dodge traffic.',
- critical:'Police on you. Accelerate now.',
- recovering:'Gap opening. Keep your speed up.'};
+const GAP_WARN_TEXT={closing:'Police closing. Hold BOOST to open the gap.',
+ danger:'Police close. Hold BOOST and dodge traffic.',
+ critical:'Police on you. Hold BOOST now.',
+ recovering:'Gap opening. Auto drive has you.'};
 function gapWarnLevel(){
  if(!running||paused)return'safe';
  if(gap<5)return'critical';
@@ -3957,7 +3989,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 document.querySelectorAll('#touch button').forEach(b=>{ // v7 unified touch buttons
  const k=b.dataset.k,held=new Set();
- b.setAttribute('aria-label',{left:'Steer left',right:'Steer right',up:'Accelerate',down:'Brake'}[k]||k);
+ b.setAttribute('aria-label',{left:'Steer left',right:'Steer right',up:'Boost, hold for speed',down:'Brake'}[k]||k);
  const sync=()=>{keys[k]=held.size>0;b.dataset.pressed=String(held.size>0);};
  touchHeldSets.push({held,sync});
  b.addEventListener('pointerdown',e=>{e.preventDefault();held.add(e.pointerId);sync();
@@ -4046,7 +4078,7 @@ function animate(){
    // with no pedals, so lifting off settles at cruise instead of stalling.
    const taper=Math.max(0,speed-V8_TUNE.accelTaperFrom);
    const throttleAccel=V8_TUNE.accelLow-taper*(V8_TUNE.accelLow-V8_TUNE.accelHigh)/(V8_TUNE.topSpeed-V8_TUNE.accelTaperFrom);
-   const cruisePull=THREE.MathUtils.clamp((V8_TUNE.cruise-speed)*.55,-3,3.5);
+   const cruisePull=THREE.MathUtils.clamp((V8_TUNE.cruise-speed)*1.15,-2.5,7.5); // v9 auto drive reaches cruise with no pedal held
    const accel=up?throttleAccel+(recoveryTimer>0?V8_TUNE.recoveryAccelBonus:0)
     :down?-V8_TUNE.brake:cruisePull;
    speed=THREE.MathUtils.clamp(speed+accel*dt,V8_TUNE.minSpeed,V8_TUNE.topSpeed);
@@ -4054,7 +4086,7 @@ function animate(){
    const steerTarget=Math.max(-1,Math.min(1,(left?-1:0)+(right?1:0)+dragSteer+flickNow));
    const attacking=Math.abs(steerTarget)>Math.abs(steer)||Math.sign(steerTarget)!==Math.sign(steer);
    steer=THREE.MathUtils.lerp(steer,steerTarget,1-Math.pow(attacking?.00008:.0018,dt)); // v8 fast attack, weighted release
-   const latTarget=steer*(7.5+speed*.19);
+   const latTarget=steer*(8.5+speed*.16); // v9 responsive steering at cruise
    v8LatVel+=(latTarget-v8LatVel)*Math.min(1,dt*(attacking?15:10)); // lane change weight, no teleport sideways
    player.position.x=THREE.MathUtils.clamp(player.position.x+v8LatVel*dt,-5.35,5.35);
    if(Math.abs(player.position.x)>=5.35)v8LatVel*=.4; // kerb scrubs lateral speed
@@ -4092,8 +4124,8 @@ function animate(){
        if(!reducedMotion){const flashEl=$('crashFlash');flashEl.classList.add('show');
         setTimeout(()=>flashEl.classList.remove('show'),170);}
        if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)try{navigator.vibrate(55);}catch(e){}
-       v8ScorePop('CRASH','-100 · accelerate to recover','crash',-100);
-       toast('Crash. Accelerate to recover the gap.',2);
+       v8ScorePop('CRASH','-100 · auto drive recovering','crash',-100);
+       toast('Crash. Auto drive recovering, steer clear.',2);
        v8LatVel=(player.position.x<c.position.x?-1:1)*5.5; // impact shove, then weight settles it
        player.position.x=THREE.MathUtils.clamp(player.position.x+(player.position.x<c.position.x?-1.1:1.1),-5.35,5.35);
      }
@@ -4733,6 +4765,6 @@ window.__pilotRadio = {
   refresh: radioRefresh
 };
 window.__pilot={characters:'v8',v8:{elements:v8Elements,camera:v7Cam,roll:()=>v8Cam.roll,meshCount:o=>{let n=0;o.traverse(x=>{if(x.isMesh)n++;});return n;}},v7:{elements:v7Elements,camera:v7Cam},radio:window.__pilotRadio,crew:pilotCrew,people:pilotPeople,police:pilotPolice,bursts:burstPool,reducedMotion,pilotBurst,v4:{dust:v4Dust,elements:v4Elements},v5:{elements:v5Elements,exhaust:v5Exhaust,streaks:v5SpeedStreaks,headPool:v5HeadPool},hero:pilotHero,heroConductor,heroDriver,heroPassengers,heroBoard,pilotHeroShout,get heroPhrase(){return heroPhrase},get heroLastShout(){return heroLastShout}};
-window.__owoTa={scene,renderer,player,police,traffic,coins,start,applyVersion,applyDistrict,showMissions,completeMission,pauseGame,resumeGame,togglePause,toggleMute,effectivePolice,V7_TUNE,V8_TUNE,v8Sound,MISSIONS,DISTRICTS,get v8Perf(){return v8PerfStats},v8ForceSurge(){v8SurgePhase='idle';v8SurgeTimer=0;v8SurgeValue=0;},v8SkipCountdown(){if(pauseReason==='start'){v8StartStep=0;paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');}},get progress(){return progress},get state(){return{running,paused,pauseReason,muted,dragSteer,dragThrottle,flickSteer,flickThrottle,steer,recoveryTimer,nearMissStreak,gapState:lastGapWarnLevel,distance,speed,gap,gapRate,policeTarget:effectivePolice(),policeBase:mission?mission.police:24,
+window.__owoTa={scene,renderer,player,police,traffic,coins,start,applyVersion,applyDistrict,showMissions,completeMission,pauseGame,resumeGame,togglePause,toggleMute,effectivePolice,V7_TUNE,V8_TUNE,v8Sound,MISSIONS,DISTRICTS,get v8Perf(){return v8PerfStats},v9:{autoDrive:true,cruise:V8_TUNE.cruise,topSpeed:V8_TUNE.topSpeed},v8ForceSurge(){v8SurgePhase='idle';v8SurgeTimer=0;v8SurgeValue=0;},v8SkipCountdown(){if(pauseReason==='start'){v8StartStep=0;paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');}},get progress(){return progress},get state(){return{running,paused,pauseReason,muted,dragSteer,dragThrottle,flickSteer,flickThrottle,steer,recoveryTimer,nearMissStreak,gapState:lastGapWarnLevel,distance,speed,gap,gapRate,policeTarget:effectivePolice(),policeBase:mission?mission.police:24,
  v8:{score:v8Score,coinCombo:v8CoinCombo,surgePhase:v8SurgePhase,surgeValue:v8SurgeValue,startStep:v8StartStep,latVel:v8LatVel,lastEvent:v8LastEvent,eventCounts:{...v8EventCounts},lastSound:v8LastSound,behaviours:traffic.map(c=>c.userData.v8Behaviour||null)},renderCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,pixelRatio:renderer.getPixelRatio(),hudWrites,frames:frameCount,version,mission:mission?.id||null,district:currentDistrict,coinsCollected,nearMiss,crashes,timeLeft,checkpoints:[...checkpointsHit],gapMilestones:[...gapMilestones]}},setState(patch){if(patch.score!==undefined)v8Score=patch.score;if(patch.speed!==undefined)speed=patch.speed;if(patch.recoveryTimer!==undefined)recoveryTimer=patch.recoveryTimer;if(patch.distance!==undefined)distance=patch.distance;if(patch.coinsCollected!==undefined)coinsCollected=patch.coinsCollected;if(patch.nearMiss!==undefined)nearMiss=patch.nearMiss;if(patch.gap!==undefined)gap=patch.gap;if(patch.timeLeft!==undefined)timeLeft=patch.timeLeft;updateObjective();checkMission();}};
 </script></body></html>
