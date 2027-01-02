@@ -152,3 +152,13 @@ Bolaji feedback: screen full of stickers, reduce and make the game more fun with
 - Fun: gentle touch steering curve, tiered near-miss graze rewards, earned coin magnet, coin combo up to 4x, checkpoint speed and gap relief.
 - Verified smoke-v13 55 of 55 hard checks, desktop and mobile 390 and 360, Mission 2, controls, billboard, radio auto-pause, zero console errors beyond sandbox radio network.
 - Not tested yet: phone frame rate, thumb feel, radio audible on a real phone.
+
+## v14 steering wheel, big pedals, billboards, day dusk night (preview only)
+
+Bolaji feedback: buttons remain too small and not thumb size, then steering wheel with big pedals, no billboards yet, put all products on display, players can choose day, dusk and night. Production stays v5 until separate exact approval to merge and deploy.
+
+- Bottom control deck owns bottom 38.6 percent of a 390 by 844 phone screen. Left: large steering wheel 212 by 320 px zone, 190 px wheel, drag left or right, wheel rotates, analog steering. Right: BRAKE and ACCELERATE pedals stacked, each 158 by 156 px, labels 22 px. Multi-touch wheel plus pedal verified, auto drive base preserved.
+- Product billboard lane: first board 38 m ahead in every mission, then one every 62 m, all ten products in rotation: NSOS Technology, InsureFlow AI, NSOS School, ClinicOS, Samura AI, NSOS Radio, Lista, YES BUILD, KIROS, Founder. Large readable boards, floodlit at night, fictional in-world, no invented clients, results or prices.
+- Time choice in menu: DAY, DUSK, NIGHT painted plates before start, persists in localStorage. Sky, fog, sun, lamps, headlight wash and billboard illumination change per mode. HUD and radio readable in all modes.
+- Verified smoke-v14: Mission 2, wheel drag plus accelerate multi-touch steers left, brake slows, billboard lane all ten products first board early, time selector tap persists, day dusk night screenshots, radio auto-pause, pause, retry, reduced motion, zero console errors beyond sandbox radio network. One 360 label check fixed after the run.
+- Not tested yet: real thumb feel and frame rate on a phone, radio audible on phone network, police fairness in human hands.

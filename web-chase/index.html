@@ -1316,6 +1316,150 @@ body[data-state="running"] .hudSpeed{bottom:calc(250px + var(--safeB))}
 /* v13c objective fit + radio icon only while running */
 body[data-state="running"] #radioBtn{font-size:0;gap:0}
 @media(max-width:640px){#objective{left:50%;width:56vw}#objText{font-size:12px}}
+
+/* ===== v14 truly thumb size: full-width bottom control deck =====
+   Bolaji: buttons remain too small and not thumb size. Diagnosis: v13
+   plates were about 27 percent of screen width each, separated by a
+   large empty middle, so they read as stickers on the road, not pads
+   under the thumbs. Fix by proportion, not by arguing pixels: the
+   control deck now owns the bottom 38 to 42 percent of a phone
+   screen. Top row BRAKE | BOOST wide thumb bars, bottom row
+   LEFT | RIGHT each about 47 percent of screen width and about
+   196px tall at 390x844. Painted route-board plates, no glass,
+   no gradients, no pills, no emoji. Camera lifts in portrait so
+   hero, police and road stay visible above the deck. */
+@media(max-width:640px){
+ body[data-state="running"] #touch{
+  left:calc(6px + var(--safeL));right:calc(6px + var(--safeR));
+  bottom:calc(6px + var(--safeB));
+  display:grid;grid-template-columns:1fr 1fr;
+  grid-template-rows:112px 196px;gap:8px;align-items:stretch;
+  justify-content:stretch;pointer-events:none}
+ #touch .touchGroup{display:contents}
+ #touch button{pointer-events:auto;width:auto;min-width:0;height:auto;min-height:0;
+  margin:0;padding:26px 6px 14px;opacity:.97;border-width:4px;
+  transform:none;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+ #touch button::before{height:16px;border-bottom-width:4px}
+ #touch button[data-k="down"]{order:1}
+ #touch button[data-k="up"]{order:2}
+ #touch button[data-k="left"]{order:3}
+ #touch button[data-k="right"]{order:4}
+ #touch button svg{width:64px;height:64px}
+ #touch button span{font-size:26px;letter-spacing:.1em}
+ #touch button[data-k="down"],#touch button[data-k="up"]{
+  width:auto;min-width:0;height:auto;min-height:0;padding-top:24px}
+ #touch button[data-k="down"] svg,#touch button[data-k="up"] svg{width:52px;height:52px}
+ #touch button[data-k="down"] span,#touch button[data-k="up"] span{font-size:24px}
+ #touch button:active,#touch button[data-pressed="true"]{
+  transform:translateY(6px);filter:drop-shadow(0 1px 0 var(--ink))}
+ body[data-state="running"] .hudSpeed{bottom:calc(334px + var(--safeB))}
+}
+@media(max-width:379px){
+ body[data-state="running"] #touch{grid-template-rows:104px 184px;gap:7px;
+  left:calc(5px + var(--safeL));right:calc(5px + var(--safeR));
+  bottom:calc(5px + var(--safeB))}
+ #touch button svg{width:58px;height:58px}
+ #touch button span{font-size:24px}
+ #touch button[data-k="down"] span,#touch button[data-k="up"] span{font-size:22px}
+ body[data-state="running"] .hudSpeed{bottom:calc(312px + var(--safeB))}
+}
+@media(max-width:640px) and (prefers-reduced-motion:reduce){
+ #touch button:active,#touch button[data-pressed="true"]{transform:none}
+}
+
+/* ===== v14b steering joystick + bigger pedals (Bolaji correction) =====
+   "Don't mind steering or joystick for control and a bigger pedal for
+   brake and acceleration." Bottom-left: one large steering joystick,
+   drag the knob left or right, analog. Bottom-right: two huge pedals
+   stacked, BRAKE over BOOST accelerator. No LEFT/RIGHT buttons.
+   Painted route-board plates, hard shadows, word labels, no glass,
+   gradients, pills or emoji. Deck owns bottom about 39 percent. */
+#joy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+ width:212px;min-height:320px;pointer-events:auto;touch-action:none;user-select:none;
+ -webkit-user-select:none;background:rgba(6,17,12,.88);border:4px solid var(--ink);
+ border-radius:18px;box-shadow:0 6px 0 var(--ink);position:relative;overflow:hidden}
+#joy::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;
+ background:var(--danfo);border-bottom:4px solid var(--ink)}
+#joyBase{width:168px;height:168px;border-radius:50%;position:relative;flex:none;
+ background:var(--paper);border:5px solid var(--ink)}
+#joyKnob{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;
+ border-radius:50%;background:var(--danfo);border:5px solid var(--ink);
+ box-shadow:0 6px 0 var(--ink);display:flex;align-items:center;justify-content:center;
+ font-weight:1000;font-size:15px;color:var(--ink);transition:transform .06s ease-out}
+#joy[data-pressed="true"] #joyKnob{background:var(--ink);color:var(--danfo)}
+#joyLabel{font-size:20px;font-weight:1000;letter-spacing:.16em;color:var(--paper)}
+@media(max-width:640px){
+ body[data-state="running"] #touch{
+  grid-template-columns:212px 1fr;grid-template-rows:156px 156px;gap:8px}
+ #joy{order:1;grid-row:1/3;width:auto;min-height:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;pointer-events:auto;touch-action:none;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+  background:rgba(6,17,12,.88);border:4px solid var(--ink);border-radius:18px;
+  box-shadow:0 6px 0 var(--ink);position:relative;overflow:hidden}
+ #joy::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;
+  background:var(--danfo);border-bottom:4px solid var(--ink)}
+ #joyBase{width:168px;height:168px;border-radius:50%;position:relative;flex:none;
+  background:var(--paper);border:5px solid var(--ink);
+  box-shadow:inset 0 0 0 10px rgba(6,17,12,.08)}
+ #joyBase::before,#joyBase::after{content:"";position:absolute;top:50%;
+  width:34px;height:34px;margin-top:-17px;background:var(--ink);
+  clip-path:polygon(100% 0,0 50%,100% 100%)}
+ #joyBase::before{left:10px}
+ #joyBase::after{right:10px;transform:scaleX(-1)}
+ #joyKnob{position:absolute;left:50%;top:50%;width:92px;height:92px;
+  margin:-46px 0 0 -46px;border-radius:50%;background:var(--danfo);
+  border:5px solid var(--ink);box-shadow:0 6px 0 var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:1000;font-size:15px;letter-spacing:.08em;color:var(--ink);
+  transition:transform .06s ease-out;will-change:transform}
+ #joy[data-pressed="true"] #joyKnob{background:var(--ink);color:var(--danfo);
+  box-shadow:0 1px 0 var(--ink)}
+ #joyLabel{font-size:20px;font-weight:1000;letter-spacing:.16em;color:var(--paper)}
+ #touch button[data-k="down"]{order:2}
+ #touch button[data-k="up"]{order:3}
+ #touch button[data-k="down"],#touch button[data-k="up"]{padding-top:28px}
+ #touch button[data-k="down"] svg,#touch button[data-k="up"] svg{width:58px;height:58px}
+ #touch button[data-k="down"] span,#touch button[data-k="up"] span{font-size:22px;letter-spacing:.04em}
+}
+@media(max-width:379px){
+ body[data-state="running"] #touch{grid-template-columns:196px 1fr;
+  grid-template-rows:148px 148px;gap:7px}
+ #joyBase{width:154px;height:154px}
+ #joyKnob{width:84px;height:84px;margin:-42px 0 0 -42px}
+ #joyLabel{font-size:18px}
+ #touch button[data-k="down"] span,#touch button[data-k="up"] span{font-size:24px}
+}
+@media(max-width:640px) and (prefers-reduced-motion:reduce){
+ #joyKnob{transition:none}
+}
+
+/* v14 time of day selector: painted plates, one clear choice */
+#timeRow{display:flex;gap:8px;margin:14px 0 0;align-items:stretch}
+#timeRow .timeLab{align-self:center;font-size:12px;font-weight:1000;
+ letter-spacing:.18em;color:var(--paper);opacity:.85}
+#timeRow button{flex:1;min-height:52px;padding:10px 6px;border:3px solid var(--ink);
+ border-radius:6px;background:var(--paper);color:var(--ink);font-size:16px;
+ font-weight:1000;letter-spacing:.08em;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+#timeRow button[aria-pressed="true"]{background:var(--danfo)}
+#timeRow button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+body[data-state="running"] #timeRow{display:none}
+
+/* v14 steering wheel: rim, spokes, hub, rotates with thumb drag */
+#joyBase{background:transparent;border:0;box-shadow:none;width:190px;height:190px}
+#joyKnob{width:190px;height:190px;margin:-95px 0 0 -95px;background:transparent;
+ border:26px solid var(--paper);box-shadow:0 6px 0 rgba(0,0,0,.55),inset 0 0 0 5px var(--danfo);
+ transition:transform .05s linear}
+#joyKnob .spokeH,#joyKnob .spokeV{position:absolute;background:var(--paper);display:block}
+#joyKnob .spokeH{left:6px;right:6px;top:50%;height:22px;margin-top:-11px;border-radius:8px}
+#joyKnob .spokeV{top:6px;bottom:6px;left:50%;width:22px;margin-left:-11px;border-radius:8px}
+#joyKnob b{position:relative;z-index:1;background:var(--danfo);border:4px solid var(--ink);
+ border-radius:50%;width:76px;height:76px;display:flex;align-items:center;justify-content:center;
+ font-size:17px;letter-spacing:.06em}
+#joy[data-pressed="true"] #joyKnob{background:transparent;border-color:var(--danfo)}
+#joyLabel{font-size:22px;letter-spacing:.03em;white-space:nowrap}
+@media(max-width:379px){#joyBase{width:172px;height:172px}
+ #joyKnob{width:172px;height:172px;margin:-86px 0 0 -86px;border-width:23px}
+ #joyLabel{font-size:22px;letter-spacing:.03em}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head><body data-state="menu">
@@ -1343,13 +1487,13 @@ body[data-state="running"] #radioBtn{font-size:0;gap:0}
 <div id="ovEyebrow">OWO TÀ · LAGOS CHASE</div>
 <h2 id="ovTitle">Lagos no dey wait.</h2>
 <p id="ovText">Outrun the police across the bridge. Dodge danfo traffic, keep your speed up, and do not let them close the gap.</p>
-<div id="runStats" hidden></div><div class="btnrow"><button id="primaryBtn" type="button">Start Mission 1</button><button id="startBtn" class="ghost">Free chase</button><button id="nextBtn" class="ghost" style="display:none">Next mission</button><button id="missionsBtn" class="ghost" style="display:none">Missions</button></div><div id="missionGrid" class="missions" aria-label="Choose a mission"></div><div class="v8Meta"><p id="bank" class="keys"></p><div class="v8Foot">BUILD <span id="ver">6 / 6</span> · NSOS TECHNOLOGY</div></div>
-<p class="keys" id="controlsHint">Auto drive is on. Big LEFT and RIGHT buttons steer. Hold BOOST for speed, BRAKE to slow. Keys: A/D steer, W boost, S brake, P pause, Shift+R radio.</p>
+<div id="runStats" hidden></div><div id="timeRow" role="group" aria-label="Choose time of day"><span class="timeLab">TIME</span><button type="button" data-time="day" aria-pressed="false">DAY</button><button type="button" data-time="dusk" aria-pressed="true">DUSK</button><button type="button" data-time="night" aria-pressed="false">NIGHT</button></div><div class="btnrow"><button id="primaryBtn" type="button">Start Mission 1</button><button id="startBtn" class="ghost">Free chase</button><button id="nextBtn" class="ghost" style="display:none">Next mission</button><button id="missionsBtn" class="ghost" style="display:none">Missions</button></div><div id="missionGrid" class="missions" aria-label="Choose a mission"></div><div class="v8Meta"><p id="bank" class="keys"></p><div class="v8Foot">BUILD <span id="ver">6 / 6</span> · NSOS TECHNOLOGY</div></div>
+<p class="keys" id="controlsHint">Auto drive is on. Drag the steering joystick left or right. Hold the BOOST pedal for speed, BRAKE pedal to slow. Keys: A/D steer, W boost, S brake, P pause, Shift+R radio.</p>
 </div></div>
-<div id="driveHint" role="status">Auto drive on. Steer with LEFT and RIGHT. Hold BOOST for speed.</div>
+<div id="driveHint" role="status">Auto drive on. Drag the joystick to steer. Hold BOOST pedal for speed.</div>
 <div id="touch" aria-label="Driving controls">
- <div class="touchGroup"><button data-k="left" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9H11V4L3 12l8 8v-5h9z" fill="currentColor"/></svg><span>LEFT</span></button><button data-k="right" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h9V4l8 8-8 8v-5H4z" fill="currentColor"/></svg><span>RIGHT</span></button></div>
- <div class="touchGroup"><button data-k="down" aria-label="Brake"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" fill="currentColor"/><rect x="14" y="4" width="5" height="16" fill="currentColor"/></svg><span>BRAKE</span></button><button data-k="up" aria-label="Boost, hold for speed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21V11H4l8-8 8 8h-5v10z" fill="currentColor"/></svg><span>BOOST</span></button></div>
+ <div id="joy" role="slider" aria-label="Steering wheel, drag left or right to steer" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" data-pressed="false"><div id="joyBase"><div id="joyKnob"><i class="spokeH"></i><i class="spokeV"></i><b>NSOS</b></div></div><div id="joyLabel"><span>STEERING WHEEL</span></div></div>
+ <div class="touchGroup"><button data-k="down" aria-label="Brake"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" fill="currentColor"/><rect x="14" y="4" width="5" height="16" fill="currentColor"/></svg><span>BRAKE</span></button><button data-k="up" aria-label="Accelerate, hold for speed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21V11H4l8-8 8 8h-5v10z" fill="currentColor"/></svg><span>ACCELERATE</span></button></div>
 </div>
 <div id="radioWrap" data-state="ready">
  <section id="radioPanel" hidden aria-label="NSOS Radio panel">
@@ -2566,7 +2710,9 @@ const v11Billboards=[
  v11BillMat('SAMURA AI','Your AI workspace'),
  v11BillMat('NSOS RADIO','Live online radio',true),
  v11BillMat('LISTA','By NSOS Technology'),
- v11BillMat('YES BUILD','Free website sample')];
+ v11BillMat('YES BUILD','Free website sample'),
+ v11BillMat('KIROS','By NSOS Technology'),
+ v11BillMat('FOUNDER','NSOS Technology')];
 const v7BillMat=v11Billboards[0]; // legacy name kept for any other lane referencing it
 const v7IkotunSigns=[v5SignMat('EGBEDA','#0b5d4f','#ffffff'),v5SignMat('NO WAHALA','#7a2d16','#ffe9b0'), // v11-env market words on the blades
  v5SignMat('AKESAN','#142638','#8ef6ff'),v5SignMat('IKOTUN','#7a3b16','#ffe9b0')];
@@ -3220,11 +3366,31 @@ function v7Island(li,i){
 // v11-env one hero billboard per stretch: board, pole, contact AO, three
 // meshes, no shadow casting, inside detail so existing culling applies.
 function v11HeroBillboard(parent,sd,x,y,product){
- const bb=new THREE.Mesh(v7BillGeo,v11Billboards[product]);bb.name='billboard-'+['nsos-technology','insureflow-ai','nsos-school','clinicos','samura-ai','nsos-radio','lista','yes-build'][product];bb.userData.product=bb.name; // v11-coordinator QA capture hook
+ const bb=new THREE.Mesh(v7BillGeo,v11Billboards[product]);bb.name='billboard-'+['nsos-technology','insureflow-ai','nsos-school','clinicos','samura-ai','nsos-radio','lista','yes-build','kiros','founder'][product];bb.userData.product=bb.name; // v11-coordinator QA capture hook
  bb.scale.set(1.12,1.12,1);bb.position.set(sd*x,y,-3);bb.rotation.y=sd*-.3;
  bb.castShadow=false;parent.add(bb);
  v5Box(parent,.18,y,.18,M.dark,sd*(x+2.7),y/2,-3.4); // pole at board edge, never over the words
  v5Contact(parent,4.4,2.2,sd*x,-3,.02);} // grounded, not floating
+// v14 product billboard lane: first board 38m ahead in every mission,
+// then one every 62m, all ten NSOS products in rotation, large and
+// readable, sparse enough not to be sticker spam. Fictional in-world.
+const v14BoardNames=['nsos-technology','insureflow-ai','nsos-school','clinicos','samura-ai','nsos-radio','lista','yes-build','kiros','founder'];
+const v14Boards=[];
+for(let k=0;k<10;k++){
+ const sd=k%2?-1:1,g=new THREE.Group();
+ const bb=new THREE.Mesh(v7BillGeo,v11Billboards[k]);
+ bb.name='billboard-'+v14BoardNames[k];bb.userData.product=bb.name;
+ bb.scale.set(1.3,1.3,1);bb.position.set(0,7.3,0);bb.rotation.y=sd*-.2;
+ bb.castShadow=false;g.add(bb);
+ const pole=new THREE.Mesh(new THREE.BoxGeometry(.22,7.3,.22),M.dark);
+ pole.position.set(sd*4.6,3.65,-.5);g.add(pole);
+ const pole2=pole.clone();pole2.position.x=-sd*4.6;g.add(pole2);
+ const flood=new THREE.Mesh(new THREE.BoxGeometry(7,.16,.16),v7LampMat);
+ flood.position.set(0,5.15,.4);g.add(flood); // floodlight bar, lit at night
+ g.position.set(sd*11.2,0,-38-k*62);
+ scene.add(g);v14Boards.push(g);
+}
+function v14ResetBoards(){v14Boards.forEach((g,k)=>{g.position.z=-38-k*62;});}
 segments.forEach((seg,i)=>{
  const detail=seg.userData.detail;
  const mk=id=>{const g=new THREE.Group();g.visible=false;detail.add(g);seg.userData.districtGroups[id]=g;return g;};
@@ -4164,7 +4330,7 @@ function v5LightPool(color,opacity,w,l){
   transparent:true,opacity,depthWrite:false,blending:THREE.AdditiveBlending}));
  m.scale.set(w,l,1);m.rotation.x=-Math.PI/2;m.position.y=.03;m.renderOrder=2;
  m.castShadow=false;scene.add(m);return m;}
-const v5HeadPool=v5LightPool(0xffd9a0,.13,3.4,7.5); // headlight wash on the road
+const v5HeadPool=v5LightPool(0xffd9a0,.13,3.4,7.5);window.__v14HeadPool=v5HeadPool; // headlight wash on the road
 v5HeadPool.position.z=-6.2;
 const v5PoliceGlowR=v5LightPool(0xff2a22,0,7.2,8.5); // v8 light bar glow spilling on tarmac
 const v5PoliceGlowB=v5LightPool(0x2255ff,0,7.2,8.5); // v8
@@ -4503,6 +4669,7 @@ const DISTRICTS={ // v11-env district identity by light: bridge bright lagoon, I
  5:{top:0x1c2447,mid:0x6e5578,bot:0xe08a5e,fog:0x6a5a72,near:52,far:225,sun:0xffa06a,sunI:2.4,sunPos:[-52,20,-68],hemiSky:0x93a3d4,hemiGnd:0x18202e,hemiI:.8,exposure:1.1,asphalt:0xcfcbd8,glow:0xffa07a,haze:.26,cloud:.5,sparkle:.3,waterGlow:.5,lamp:2.4},
 };
 let currentDistrict=1;
+let timeOfDay='dusk';try{const t=localStorage.getItem('owoTaTime');if(['day','dusk','night'].includes(t))timeOfDay=t;}catch(e){}
 function applyAtmosphere(id){
  const d=DISTRICTS[id]||DISTRICTS[1];
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=d.exposure;
@@ -4518,7 +4685,24 @@ function applyAtmosphere(id){
  skyMat.uniforms.cloudAmt.value=d.cloud; // v8-env cloud cover follows the district
  v7LampMat.emissiveIntensity=d.lamp;M.lamp.emissiveIntensity=d.lamp; // v8-env lamps take over as light falls
  v7SparkleMat.opacity=d.sparkle;M.water.emissiveIntensity=d.waterGlow; // v7-env lagoon and marina glow
+ // v14 player time of day overrides district light
+ const T={day:{top:0x2f7fc4,mid:0xa8d4ea,bot:0xf2ecd8,fog:0xcfe0e2,near:90,far:310,sun:0xfff4dc,sunI:3.5,hemiSky:0xdff0ff,hemiI:1.12,exposure:1.0,lamp:.7,bill:.18,head:.05},
+  dusk:null,
+  night:{top:0x060b1e,mid:0x14213d,bot:0x33284a,fog:0x11182b,near:42,far:185,sun:0x8fb4ff,sunI:.55,hemiSky:0x33415e,hemiI:.5,exposure:1.08,lamp:3.4,bill:.9,head:.32}}[timeOfDay];
+ if(T){skyMat.uniforms.top.value.set(T.top);skyMat.uniforms.mid.value.set(T.mid);skyMat.uniforms.bot.value.set(T.bot);
+  scene.fog.color.set(T.fog);scene.fog.near=T.near;scene.fog.far=T.far;scene.background.set(T.fog);
+  sun.color.set(T.sun);sun.intensity=T.sunI;hemi.color.set(T.hemiSky);hemi.intensity=T.hemiI;
+  renderer.toneMappingExposure=T.exposure;v7LampMat.emissiveIntensity=T.lamp;M.lamp.emissiveIntensity=T.lamp;
+  sunGlow.material.color.set(T.bot);}
+ const billI=timeOfDay==='night'?.9:timeOfDay==='day'?.18:.38;
+ for(const m of v11Billboards)m.emissiveIntensity=billI; // boards floodlit at night
+ if(window.__v14HeadPool)window.__v14HeadPool.material.opacity=timeOfDay==='night'?.32:timeOfDay==='day'?.05:.14;
+ document.body.dataset.time=timeOfDay;
 }
+function setTimeOfDay(mode){if(!['day','dusk','night'].includes(mode))return;
+ timeOfDay=mode;try{localStorage.setItem('owoTaTime',mode);}catch(e){}
+ document.querySelectorAll('#timeRow button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.time===mode)));
+ applyAtmosphere(currentDistrict);}
 function applyDistrict(id){
  currentDistrict=DISTRICTS[id]?id:1;
  const groundMat={2:DM.dusty,3:DM.grass,4:DM.pave,5:DM.islandGround}[currentDistrict];
@@ -4744,10 +4928,10 @@ function updateGapWarn(){ // DOM write only when the readable state changes
  if(level==='safe'){hudEls.gapWarn.hidden=true;return;}
  hudEls.gapWarn.hidden=false;hudEls.gapWarn.dataset.level=level;
  hudEls.gapWarn.textContent=GAP_WARN_TEXT[level]+' Gap '+Math.max(0,Math.round(gap))+' m.';}
-const touchHeldSets=[];let touchSteer=0; // v12 analog thumb steering, outer plate edge is stronger
+const touchHeldSets=[];let touchSteer=0,joySteer=0; // v14b joystick channel // v12 analog thumb steering, outer plate edge is stronger
 function clearInput(){ // one clear path for pause, blur, hide and start
  for(const k in keys)keys[k]=false;
- dragSteer=0;dragThrottle=0;touchSteer=0;flickSteer=0;flickTimer=0;flickThrottle=0;flickThrottleTimer=0;
+ dragSteer=0;dragThrottle=0;touchSteer=0;joySteer=0;if(window.__joyReset)window.__joyReset();flickSteer=0;flickTimer=0;flickThrottle=0;flickThrottleTimer=0;
  for(const t of touchHeldSets){t.held.clear();t.sync();}}
 function setUiState(state){document.body.dataset.state=state;}
 function resetHud(){lastHudScore='0 m';lastHudSpeed='0 km/h';lastHudGap='18 m';
@@ -4811,7 +4995,7 @@ function reset(){
  // ensure enough traffic objects for later missions
  while(traffic.length<14){const c=spawnTraffic(-180-traffic.length*18,traffic.length%3===0);c.userData.v5Active=traffic.length<=trafficCount;c.visible=c.userData.v5Active;} // v5-perf
  coins.forEach((c,i)=>{c.userData.collected=false;c.userData.v8Magnet=false;c.visible=true;c.scale.setScalar(1);c.position.set([-4.3,0,4.3][i%3]+rnd(-.4,.4),1.05,-35-i*17);});
- segments.forEach((s,i)=>s.position.z=-i*SEG+24);
+ segments.forEach((s,i)=>s.position.z=-i*SEG+24);v14ResetBoards();
  checkpointGates.forEach((g,i)=>{const cp=mission?.checkpoints[i];g.visible=!!cp;
    if(cp){g.position.z=-cp;const oldMap=g.userData.sign.material.map;g.userData.sign.material.map=gateTexture(`${mission.district.toUpperCase()} · ${cp} M`);g.userData.sign.material.needsUpdate=true;if(oldMap)oldMap.dispose();}}); // v7 dispose replaced gate texture
  applyDistrict(mission?mission.id:1);
@@ -4851,12 +5035,12 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 document.querySelectorAll('#touch button').forEach(b=>{ // v12 slick thumb plates, instant pointer response
  const k=b.dataset.k,held=new Map();
- b.setAttribute('aria-label',{left:'Steer left',right:'Steer right',up:'Boost, hold for speed',down:'Brake'}[k]||k);
+ b.setAttribute('aria-label',{left:'Steer left',right:'Steer right',up:'Accelerate, hold for speed',down:'Brake'}[k]||k);
  const strength=e=>{if(k!=='left'&&k!=='right')return 0;const r=b.getBoundingClientRect();
   const t=Math.max(0,Math.min(1,(e.clientX-r.left)/Math.max(1,r.width)));
   const outer=k==='left'?1-t:t;return (k==='left'?-1:1)*(.28+.72*Math.pow(outer,1.35));};
  const sync=()=>{keys[k]=held.size>0;b.dataset.pressed=String(held.size>0);
-  touchSteer=0;for(const t of touchHeldSets)for(const v of t.held.values())touchSteer+=v;
+  touchSteer=joySteer;for(const t of touchHeldSets)for(const v of t.held.values())touchSteer+=v;
   touchSteer=Math.max(-1,Math.min(1,touchSteer));};
  touchHeldSets.push({held,sync});
  b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}held.set(e.pointerId,strength(e));sync();
@@ -4871,6 +5055,32 @@ document.querySelectorAll('#touch button').forEach(b=>{ // v12 slick thumb plate
  b.addEventListener('contextmenu',e=>e.preventDefault());
  b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 });
+(()=>{ // v14b steering joystick: drag knob, analog, multi-touch with pedals
+ const joy=$('joy'),knob=$('joyKnob');if(!joy||!knob)return;
+ let active=null;
+ const render=()=>{knob.style.transform='rotate('+(joySteer*75)+'deg)'; // v14 steering wheel turns
+  joy.dataset.pressed=String(active!==null);
+  joy.setAttribute('aria-valuenow',String(Math.round(joySteer*100)));};
+ const setFromEvent=e=>{const r=joy.getBoundingClientRect();
+  const cx=r.left+r.width/2;
+  const raw=(e.clientX-cx)/Math.max(40,r.width*.34);
+  const dead=.08;
+  joySteer=Math.abs(raw)<dead?0:Math.max(-1,Math.min(1,(raw-Math.sign(raw)*dead)/(1-dead)));
+  touchSteer=Math.max(-1,Math.min(1,joySteer));render();};
+ window.__joyReset=()=>{active=null;joySteer=0;render();};
+ joy.addEventListener('pointerdown',e=>{e.preventDefault();
+  try{joy.setPointerCapture(e.pointerId);}catch(err){}
+  active=e.pointerId;setFromEvent(e);});
+ joy.addEventListener('pointermove',e=>{if(active!==e.pointerId)return;
+  e.preventDefault();setFromEvent(e);});
+ const off=e=>{if(active!==e.pointerId)return;active=null;joySteer=0;
+  touchSteer=0;render();};
+ joy.addEventListener('pointerup',off);joy.addEventListener('pointercancel',off);
+ joy.addEventListener('lostpointercapture',off);
+ joy.addEventListener('contextmenu',e=>e.preventDefault());
+ joy.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+ render();
+})();
 $('pauseBtn').onclick=()=>togglePause();
 $('muteBtn').onclick=()=>toggleMute();
 $('resumeBtn').onclick=()=>resumeGame(true);
@@ -4912,7 +5122,7 @@ addEventListener('blur',()=>{clearInput();if(running&&!paused)pauseGame('manual'
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)pauseGame('manual');});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();v7PixelRatio=Math.min(v7PixelRatio,v5PixelRatio());renderer.setPixelRatio(v7PixelRatio);renderer.setSize(innerWidth,innerHeight);}); // v7 keep adaptive ratio under the cap
 
-applyVersion(6);reset();showMissions();clearTimeout(window.__bootTimer);$('boot').hidden=true;
+document.querySelectorAll('#timeRow button').forEach(b=>b.onclick=()=>setTimeOfDay(b.dataset.time));applyVersion(6);reset();setTimeOfDay(timeOfDay);showMissions();clearTimeout(window.__bootTimer);$('boot').hidden=true;
 const closeup=new URLSearchParams(location.search).has('closeup');
 if(closeup){setUiState('running');$('overlay').style.display='none';player.position.set(-2.1,0,-.6);player.rotation.y=.32;police.position.set(2.15,0,1.5);police.rotation.y=-.38;if(traffic[0]){traffic[0].position.set(-.2,0,-7.5);traffic[0].rotation.y=.18;}}
 const params=new URLSearchParams(location.search);if(params.has('unlockall')){progress.unlocked=5;saveProgress();renderMissions();}if(params.has('autostart'))start(params.get('mission')?+params.get('mission'):'free');if(params.has('complete'))setTimeout(()=>{if(mission?.type==='coins')window.__owoTa.setState({coinsCollected:mission.target});else if(mission?.type==='nearmiss')window.__owoTa.setState({nearMiss:mission.target});else window.__owoTa.setState({distance:mission?.target||800,gap:38});},600);
@@ -4973,7 +5183,7 @@ function animate(){
    police.position.z=3.7+gap*.048;police.rotation.y=(player.position.x-police.position.x)*-.045; // v8 visual gap, logic unchanged, stays in frame
    police.rotation.z=reducedMotion?0:(player.position.x-police.position.x)*.012; // v8 police lean as it tracks you
    // world scroll + recycle
-   for(const s of segments){s.position.z+=speed*dt;if(s.position.z>SEG*1.6)s.position.z-=SEG*NSEG;}
+   for(const s of segments){s.position.z+=speed*dt;if(s.position.z>SEG*1.6)s.position.z-=SEG*NSEG;} for(const b of v14Boards){b.position.z+=speed*dt;if(b.position.z>34)b.position.z-=620;} // v14 billboards recycle
    for(const c of traffic){
      if(c.userData.v5Active===false)continue; // v7 inactive cars are invisible: no scroll, no collision
      v8TrafficUpdate(c,dt); // v8 cruiser, weaver, braker, danfo stop, speeder
@@ -5094,9 +5304,9 @@ function animate(){
   const gapPull=THREE.MathUtils.clamp((gap-18)*.03,-.5,.8); // v11 low close chase
   const speedPull=reducedMotion?0:THREE.MathUtils.clamp((speed-24)*.045,0,.8);
   const tx=player.position.x*.5+(portrait?.8:wide?2.0:1.45); // offset keeps hero and police readable
-  const ty=(portrait?6.2:shortWide?5.0:wide?4.5:4.7)+gapPull*.25;
-  const tz=(portrait?16.6:shortWide?14.8:wide?14.0:14.6)+gapPull+speedPull;
-  const lx=player.position.x*.58+police.position.x*.12,ly=1.0,lz=portrait?-9.0:-10.0; // frame both cars
+  const ty=(portrait?8.8:shortWide?5.0:wide?4.5:4.7)+gapPull*.25; // v14 portrait lift above thumb deck
+  const tz=(portrait?19.8:shortWide?14.8:wide?14.0:14.6)+gapPull+speedPull; // v14
+  const lx=player.position.x*.58+police.position.x*.12,ly=portrait?.1:1.0,lz=portrait?-9.0:-10.0; // v14 // frame both cars
   if(!v7Cam.init){Object.assign(v7Cam,{x:tx,y:ty,z:tz,tx:lx,ty:ly,tz:lz,init:true});}
   const k=reducedMotion?1:1-Math.pow(.0025,dt);
   v7Cam.x+=(tx-v7Cam.x)*k;v7Cam.y+=(ty-v7Cam.y)*k;v7Cam.z+=(tz-v7Cam.z)*k;
@@ -5632,6 +5842,6 @@ window.__pilotRadio = {
   refresh: radioRefresh
 };
 window.__pilot={characters:'v8',v8:{elements:v8Elements,camera:v7Cam,roll:()=>v8Cam.roll,meshCount:o=>{let n=0;o.traverse(x=>{if(x.isMesh)n++;});return n;}},v7:{elements:v7Elements,camera:v7Cam},radio:window.__pilotRadio,crew:pilotCrew,people:pilotPeople,police:pilotPolice,bursts:burstPool,reducedMotion,pilotBurst,v4:{dust:v4Dust,elements:v4Elements},v5:{elements:v5Elements,exhaust:v5Exhaust,streaks:v5SpeedStreaks,headPool:v5HeadPool},hero:pilotHero,heroConductor,heroDriver,heroPassengers,heroBoard,pilotHeroShout,get heroPhrase(){return heroPhrase},get heroLastShout(){return heroLastShout}};
-window.__owoTa={scene,renderer,player,police,traffic,coins,start,applyVersion,applyDistrict,showMissions,completeMission,pauseGame,resumeGame,togglePause,toggleMute,effectivePolice,V7_TUNE,V8_TUNE,v8Sound,MISSIONS,DISTRICTS,get v8Perf(){return v8PerfStats},v9:{autoDrive:true,cruise:V8_TUNE.cruise,topSpeed:V8_TUNE.topSpeed},v10:{allMissionsOpen:true,bigThumbControls:true},v11:{vehicles:true,characters:true,camera:'low-close'},v11:{routeBoardUi:true,glassRemoved:true,paintedPlates:true},v12:{thumbArcControls:true,analogTouchSteer:true,brakeMin96:true},v8ForceSurge(){v8SurgePhase='idle';v8SurgeTimer=0;v8SurgeValue=0;},v8SkipCountdown(){if(pauseReason==='start'){v8StartStep=0;paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');}},get progress(){return progress},get state(){return{running,paused,pauseReason,muted,touchSteer,dragSteer,dragThrottle,flickSteer,flickThrottle,steer,recoveryTimer,nearMissStreak,gapState:lastGapWarnLevel,distance,speed,gap,gapRate,policeTarget:effectivePolice(),policeBase:mission?mission.police:24,
+window.__owoTa={scene,renderer,player,police,traffic,coins,start,applyVersion,applyDistrict,showMissions,completeMission,pauseGame,resumeGame,togglePause,toggleMute,effectivePolice,V7_TUNE,V8_TUNE,v8Sound,MISSIONS,DISTRICTS,get v8Perf(){return v8PerfStats},v9:{autoDrive:true,cruise:V8_TUNE.cruise,topSpeed:V8_TUNE.topSpeed},v10:{allMissionsOpen:true,bigThumbControls:true},v11:{vehicles:true,characters:true,camera:'low-close'},v11:{routeBoardUi:true,glassRemoved:true,paintedPlates:true},v12:{thumbArcControls:true,analogTouchSteer:true,brakeMin96:true},v14:{thumbDeck:true,deckPercent:39,joystick:true,bigPedals:true,billboardLane:true,products:10,get timeOfDay(){return timeOfDay},setTimeOfDay},v8ForceSurge(){v8SurgePhase='idle';v8SurgeTimer=0;v8SurgeValue=0;},v8SkipCountdown(){if(pauseReason==='start'){v8StartStep=0;paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');}},get progress(){return progress},get state(){return{running,paused,pauseReason,muted,touchSteer,dragSteer,dragThrottle,flickSteer,flickThrottle,steer,recoveryTimer,nearMissStreak,gapState:lastGapWarnLevel,distance,speed,gap,gapRate,policeTarget:effectivePolice(),policeBase:mission?mission.police:24,
  v8:{score:v8Score,coinCombo:v8CoinCombo,surgePhase:v8SurgePhase,surgeValue:v8SurgeValue,startStep:v8StartStep,latVel:v8LatVel,lastEvent:v8LastEvent,eventCounts:{...v8EventCounts},lastSound:v8LastSound,behaviours:traffic.map(c=>c.userData.v8Behaviour||null)},renderCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,pixelRatio:renderer.getPixelRatio(),hudWrites,frames:frameCount,version,mission:mission?.id||null,district:currentDistrict,coinsCollected,nearMiss,crashes,timeLeft,checkpoints:[...checkpointsHit],gapMilestones:[...gapMilestones]}},setState(patch){if(patch.score!==undefined)v8Score=patch.score;if(patch.speed!==undefined)speed=patch.speed;if(patch.recoveryTimer!==undefined)recoveryTimer=patch.recoveryTimer;if(patch.distance!==undefined)distance=patch.distance;if(patch.coinsCollected!==undefined)coinsCollected=patch.coinsCollected;if(patch.nearMiss!==undefined)nearMiss=patch.nearMiss;if(patch.gap!==undefined)gap=patch.gap;if(patch.timeLeft!==undefined)timeLeft=patch.timeLeft;updateObjective();checkMission();}};
 </script></body></html>
