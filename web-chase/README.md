@@ -88,3 +88,16 @@ Bolaji directed "We can do better" after the v6 preview. This branch now carries
 - Gameplay and performance: fair police guardrails with early discount, distance ramp and recoverable crashes, readable gap warning, unified keyboard, touch, drag and swipe controls, pixel caps and HUD write caching. Tuning is model-simulated, human phone tuning still owed, telemetry behind ?debug=1.
 - Radio: real NSOS Radio synchronized HLS preserved from v5/v6, honest Connecting, Reconnecting and Stream error states, auto-pause while the panel is open.
 - Not tested yet: phone frame rate, radio audible proof on a real phone and normal network, Safari native HLS, police fairness in human hands. Integrated headless smoke passed desktop 50 of 50 and mobile 17 of 17 locally.
+
+
+## v8 drastic quality jump (preview only)
+
+Bolaji rated the v7 preview 4/10. This branch now carries v8 for phone playtest. Production stays v5 until separate exact approval to merge and deploy.
+
+- Title screen over the live 3D scene with OWO TA logotype, one huge Start action, horizontal snap mission cards with district art, minimal HUD with arc speed dial and police gap danger bar, glass pause, radio and game-over sheets.
+- Cinematic golden hour per district: rewritten sky with sun and cloud layers, cooler later fog, grounded skyline on land at Third Mainland, far shore, lagoon glitter, real palms, lamp pools, bus shelters, market dressing, signs that read whole, lighter asphalt.
+- Bigger detailed hero, police and danfo with sculpted shells, detailed wheels, liveries and glow; chunkier crowd and conductor; low chase camera with speed FOV kick, lean and crash roll, reduced-motion safe.
+- Gameplay juice: acceleration curve to 41 m/s, weighted steering, 3-2-1-GO countdown, near-miss and close-pass score pops, crash impact with recovery, checkpoint celebration, coin magnet, traffic behaviours, telegraphed police surge, engine and event sound hooks with no autoplay and mute respected.
+- Performance: sibling static-mesh instancing and tighter culling. Integrated headless smoke 59 of 59, desktop render calls 1,197 to 1,899 by district, mobile Ikotun 1,339 at pixel ratio 1.35.
+- Radio: real NSOS Radio synchronized HLS preserved, honest Connecting, Reconnecting and Stream error states, auto-pause while the panel is open.
+- Not tested yet: phone frame rate, radio audible proof on a real phone and normal network, Safari native HLS, police fairness in human hands.
