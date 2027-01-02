@@ -121,3 +121,15 @@ Bolaji feedback: Mission 2 was not playing and key buttons still very small on m
 - Auto drive preserved. Radio auto-pause preserved.
 - Verified headless smoke-v10 26 of 26 at 390 by 844 and 360 by 800 with real touch taps, no unlock shortcut: Mission 2 starts after countdown, objective shows coins, car auto drives and collects a proof coin, multi-touch steers while boosting, radio pauses, Mission 1 still starts, zero console errors beyond sandbox radio network.
 - Not tested yet: phone frame rate, real thumb feel, radio audible on a real phone, police fairness in human hands.
+
+## v11 remove AI slop (preview only)
+
+Bolaji feedback: graphics and buttons still need improvement, remove AI slop, and advertise NSOS products on in-game billboards. Production stays v5 until separate exact approval to merge and deploy.
+
+- Design: danfo route-board and Lagos street signage is the UI language. Deep Forest Ink, Paper, Danfo Yellow primary, Signal Red danger only, Signal Mint live radio only. No glass, no pill blobs, no identical gradient cards, no emoji icons, no circular dial.
+- Buttons: physical painted plates with hard shadows and pressed state, drawn SVG icons, LEFT RIGHT BOOST 104 by 112 px and BRAKE 104 by 88 px on phone, labels 17 to 18 px, multi-touch preserved.
+- Graphics: per-district light, five facade families with peeling paint and painted shop signs, signboards instead of bunting, worn markings, flat two-tone vehicle liveries with dirt, danfo route board, low close camera.
+- Billboards: eight painted NSOS boards rotate in-world, fictional placements, no invented clients, results or prices. NSOS Technology, InsureFlow AI, NSOS School Operating System, ClinicOS, Samura AI, NSOS Radio live, Lista, YES BUILD free website sample. One hero board per stretch.
+- Preserved: all five missions open, Mission 2 plays, auto drive, radio auto-pause with honest stream states.
+- Verified headless smoke-v11 55 of 55 hard checks, desktop and mobile 390 and 360, zero console errors beyond sandbox radio network, slop counts glass 0 and emoji icons 0.
+- Not tested yet: phone frame rate, real thumb feel, radio audible on a real phone, police fairness in human hands.
