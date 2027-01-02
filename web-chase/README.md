@@ -76,3 +76,15 @@ Fixes from Oyindamola QA of live v5, for Bolaji phone playtest on the preview li
 - Invisible inactive traffic no longer collides. A crash floors the police gap at a recoverable 4 m instead of an instant catch. Debug telemetry behind ?debug=1 for human phone tuning.
 - HUD hides and resets in menus, mute state is honest across button, badge and panel, free chase copy and proof-coin banking rule are clear, mouse drag steers on desktop.
 - Not tested yet: phone frame rate, radio audible proof on a real phone and normal network, Safari native HLS, police fairness in human hands. Headless desktop and mobile checks passed locally.
+
+
+## v7 premium upgrade (preview only)
+
+Bolaji directed "We can do better" after the v6 preview. This branch now carries v7 for phone playtest. Production stays v5 until separate exact approval to merge and deploy.
+
+- UI/UX: five-second menu with one primary Start next mission action, mission cards with district, goal, reward, stars and lock reason, HUD speed and police-gap gauges, objective checkpoint ticks and next-step line, one primary action per screen, stat grids, boot state, safe areas, reduced-motion safe micro-animations.
+- Environment: stronger district identity for Third Mainland, Ikotun, Lekki, Oshodi and Lagos Island, per-district haze and lighting, procedural textures only, no external assets.
+- Elements and characters: hero, police and danfo detail, conductor hero with head tracking, crowd reactions that never step into a lane, camera reframed so the police car stays in frame.
+- Gameplay and performance: fair police guardrails with early discount, distance ramp and recoverable crashes, readable gap warning, unified keyboard, touch, drag and swipe controls, pixel caps and HUD write caching. Tuning is model-simulated, human phone tuning still owed, telemetry behind ?debug=1.
+- Radio: real NSOS Radio synchronized HLS preserved from v5/v6, honest Connecting, Reconnecting and Stream error states, auto-pause while the panel is open.
+- Not tested yet: phone frame rate, radio audible proof on a real phone and normal network, Safari native HLS, police fairness in human hands. Integrated headless smoke passed desktop 50 of 50 and mobile 17 of 17 locally.
