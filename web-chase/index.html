@@ -1189,6 +1189,65 @@ body[data-state="running"] #radioPanel,body[data-state="paused"] #radioPanel{
   border:2px solid ButtonText;box-shadow:none}
 }
 @media(max-width:400px){.v8LogoTop{font-size:10px;letter-spacing:.18em}.mReward{font-size:13px;gap:5px}body[data-state="menu"] .card{max-height:calc(100dvh - 118px - var(--safeT) - var(--safeB))}}
+
+/* ===== v12 slick bottom thumb controls, no AI slop =====
+   Designer: route-board plates follow the natural thumb arc. Left thumb
+   owns steering at the bottom-left corner, right thumb owns BOOST at the
+   bottom-right corner with BRAKE directly above it. Chamfered painted
+   plates, route stripe, hard shadow, word labels. No glass, gradients,
+   pills or emoji. Animator: press travel only, 45ms, meaning touch
+   registered. Reduced motion keeps the arc and drops the travel. */
+#touch{left:calc(6px + var(--safeL));right:calc(6px + var(--safeR));
+ bottom:calc(10px + var(--safeB));gap:8px;align-items:flex-end}
+.touchGroup{gap:8px;align-items:flex-end}
+.touchGroup:first-child{padding-bottom:2px}
+.touchGroup:last-child{flex-direction:column;align-items:flex-end;gap:8px}
+.touchGroup button{--arcY:0px;--arcR:0deg;position:relative;overflow:hidden;
+ width:104px;min-width:104px;height:112px;min-height:112px;padding:18px 4px 10px;
+ border:3px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);
+ clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+ box-shadow:none;filter:drop-shadow(0 7px 0 var(--ink));
+ transform:translateY(var(--arcY)) rotate(var(--arcR));
+ transition:transform .045s ease-out,opacity .045s ease-out;
+ touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.touchGroup button::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;
+ background:var(--danfo);border-bottom:3px solid var(--ink)}
+.touchGroup button::after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:4px;
+ background:var(--ink)}
+.touchGroup button svg{width:48px;height:48px;flex:none}
+.touchGroup button span{font-size:17px;line-height:1;font-weight:1000;letter-spacing:.14em}
+.touchGroup button[data-k="left"]{--arcY:2px;--arcR:-2deg}
+.touchGroup button[data-k="right"]{--arcY:-10px;--arcR:2deg}
+.touchGroup button[data-k="down"]{--arcY:0px;--arcR:-1.5deg;width:104px;min-width:104px;
+ height:100px;min-height:100px;margin-right:8px;background:var(--ink);color:var(--paper)}
+.touchGroup button[data-k="down"]::before{background:var(--red)}
+.touchGroup button[data-k="down"]::after{background:var(--red)}
+.touchGroup button[data-k="up"]{--arcY:0px;--arcR:1.5deg;width:112px;min-width:112px;
+ height:116px;min-height:116px;background:var(--danfo);color:var(--ink)}
+.touchGroup button[data-k="up"]::before{background:var(--ink)}
+.touchGroup button[data-k="up"] span{font-size:19px}
+.touchGroup button:active,.touchGroup button[data-pressed="true"]{
+ transform:translateY(calc(var(--arcY) + 6px)) rotate(var(--arcR));
+ filter:drop-shadow(0 1px 0 var(--ink));background:var(--ink);color:var(--danfo)}
+.touchGroup button[data-k="down"]:active,
+.touchGroup button[data-k="down"][data-pressed="true"]{background:var(--red);color:#fff}
+.touchGroup button:focus-visible{outline:4px solid var(--danfo);outline-offset:3px}
+body[data-state="running"] .hudSpeed{bottom:calc(244px + var(--safeB))}
+body[data-state="running"] #radioWrap{bottom:calc(244px + var(--safeB))}
+@media(max-width:379px){
+ #touch{left:calc(4px + var(--safeL));right:calc(4px + var(--safeR));gap:6px}
+ .touchGroup{gap:6px}
+ .touchGroup button{width:98px;min-width:98px;height:106px;min-height:106px}
+ .touchGroup button[data-k="down"]{width:98px;min-width:98px;height:98px;min-height:98px;margin-right:6px}
+ .touchGroup button[data-k="up"]{width:104px;min-width:104px;height:110px;min-height:110px}
+ .touchGroup button svg{width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .touchGroup button{transition:none}
+ .touchGroup button:active,.touchGroup button[data-pressed="true"]{
+  transform:translateY(var(--arcY)) rotate(var(--arcR))!important}
+}
+@media(forced-colors:active){.touchGroup button{clip-path:none;filter:none;border:3px solid ButtonText}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head><body data-state="menu">
@@ -4619,10 +4678,10 @@ function updateGapWarn(){ // DOM write only when the readable state changes
  if(level==='safe'){hudEls.gapWarn.hidden=true;return;}
  hudEls.gapWarn.hidden=false;hudEls.gapWarn.dataset.level=level;
  hudEls.gapWarn.textContent=GAP_WARN_TEXT[level]+' Gap '+Math.max(0,Math.round(gap))+' m.';}
-const touchHeldSets=[];
+const touchHeldSets=[];let touchSteer=0; // v12 analog thumb steering, outer plate edge is stronger
 function clearInput(){ // one clear path for pause, blur, hide and start
  for(const k in keys)keys[k]=false;
- dragSteer=0;dragThrottle=0;flickSteer=0;flickTimer=0;flickThrottle=0;flickThrottleTimer=0;
+ dragSteer=0;dragThrottle=0;touchSteer=0;flickSteer=0;flickTimer=0;flickThrottle=0;flickThrottleTimer=0;
  for(const t of touchHeldSets){t.held.clear();t.sync();}}
 function setUiState(state){document.body.dataset.state=state;}
 function resetHud(){lastHudScore='0 m';lastHudSpeed='0 km/h';lastHudGap='18 m';
@@ -4724,19 +4783,25 @@ addEventListener('keydown',e=>{
  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
 });
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-document.querySelectorAll('#touch button').forEach(b=>{ // v7 unified touch buttons
- const k=b.dataset.k,held=new Set();
+document.querySelectorAll('#touch button').forEach(b=>{ // v12 slick thumb plates, instant pointer response
+ const k=b.dataset.k,held=new Map();
  b.setAttribute('aria-label',{left:'Steer left',right:'Steer right',up:'Boost, hold for speed',down:'Brake'}[k]||k);
- const sync=()=>{keys[k]=held.size>0;b.dataset.pressed=String(held.size>0);};
+ const strength=e=>{if(k!=='left'&&k!=='right')return 0;const r=b.getBoundingClientRect();
+  const t=Math.max(0,Math.min(1,(e.clientX-r.left)/Math.max(1,r.width)));
+  const outer=k==='left'?1-t:t;return (k==='left'?-1:1)*(.5+.5*outer);};
+ const sync=()=>{keys[k]=held.size>0;b.dataset.pressed=String(held.size>0);
+  touchSteer=0;for(const t of touchHeldSets)for(const v of t.held.values())touchSteer+=v;
+  touchSteer=Math.max(-1,Math.min(1,touchSteer));};
  touchHeldSets.push({held,sync});
- b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}held.add(e.pointerId);sync();
+ b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}held.set(e.pointerId,strength(e));sync();
   if(!running&&$('overlay').style.display==='none')start(mission?mission.id:null);});
  const off=e=>{e.preventDefault();held.delete(e.pointerId);sync();};
  b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);
  b.addEventListener('lostpointercapture',off);
- b.addEventListener('pointermove',e=>{if(!held.has(e.pointerId))return; // thumb slid off: release
+ b.addEventListener('pointermove',e=>{if(!held.has(e.pointerId))return; // thumb slid off: release, otherwise analog update
   const r=b.getBoundingClientRect();
-  if(e.clientX<r.left-14||e.clientX>r.right+14||e.clientY<r.top-14||e.clientY>r.bottom+14)off(e);});
+  if(e.clientX<r.left-14||e.clientX>r.right+14||e.clientY<r.top-14||e.clientY>r.bottom+14)off(e);
+  else{held.set(e.pointerId,strength(e));sync();}});
  b.addEventListener('contextmenu',e=>e.preventDefault());
  b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 });
@@ -4806,7 +4871,7 @@ function animate(){
    else{$('countdown').textContent=countdownStep;countdownNextAt=performance.now()+350;}
  }
  const gdt=paused?0:dt;time+=gdt;
- const left=keys.arrowleft||keys.a||keys.left,right=keys.arrowright||keys.d||keys.right;
+ const left=keys.arrowleft||keys.a,right=keys.arrowright||keys.d; // v12 touch steering is analog touchSteer
  const up=keys.arrowup||keys.w||keys.up||dragThrottle>0||flickThrottle>0,down=keys.arrowdown||keys.s||keys.down||dragThrottle<0||flickThrottle<0;
  if(running&&!paused){
    if(recoveryTimer>0)recoveryTimer=Math.max(0,recoveryTimer-dt);
@@ -4821,7 +4886,7 @@ function animate(){
     :down?-V8_TUNE.brake:cruisePull;
    speed=THREE.MathUtils.clamp(speed+accel*dt,V8_TUNE.minSpeed,V8_TUNE.topSpeed);
    const flickNow=flickTimer>0?flickSteer*(flickTimer/.45):0;
-   const steerTarget=Math.max(-1,Math.min(1,(left?-1:0)+(right?1:0)+dragSteer+flickNow));
+   const steerTarget=Math.max(-1,Math.min(1,(left?-1:0)+(right?1:0)+touchSteer+dragSteer+flickNow));
    const attacking=Math.abs(steerTarget)>Math.abs(steer)||Math.sign(steerTarget)!==Math.sign(steer);
    steer=THREE.MathUtils.lerp(steer,steerTarget,1-Math.pow(attacking?.00008:.0018,dt)); // v8 fast attack, weighted release
    const latTarget=steer*(8.5+speed*.16); // v9 responsive steering at cruise
@@ -5503,6 +5568,6 @@ window.__pilotRadio = {
   refresh: radioRefresh
 };
 window.__pilot={characters:'v8',v8:{elements:v8Elements,camera:v7Cam,roll:()=>v8Cam.roll,meshCount:o=>{let n=0;o.traverse(x=>{if(x.isMesh)n++;});return n;}},v7:{elements:v7Elements,camera:v7Cam},radio:window.__pilotRadio,crew:pilotCrew,people:pilotPeople,police:pilotPolice,bursts:burstPool,reducedMotion,pilotBurst,v4:{dust:v4Dust,elements:v4Elements},v5:{elements:v5Elements,exhaust:v5Exhaust,streaks:v5SpeedStreaks,headPool:v5HeadPool},hero:pilotHero,heroConductor,heroDriver,heroPassengers,heroBoard,pilotHeroShout,get heroPhrase(){return heroPhrase},get heroLastShout(){return heroLastShout}};
-window.__owoTa={scene,renderer,player,police,traffic,coins,start,applyVersion,applyDistrict,showMissions,completeMission,pauseGame,resumeGame,togglePause,toggleMute,effectivePolice,V7_TUNE,V8_TUNE,v8Sound,MISSIONS,DISTRICTS,get v8Perf(){return v8PerfStats},v9:{autoDrive:true,cruise:V8_TUNE.cruise,topSpeed:V8_TUNE.topSpeed},v10:{allMissionsOpen:true,bigThumbControls:true},v11:{vehicles:true,characters:true,camera:'low-close'},v11:{routeBoardUi:true,glassRemoved:true,paintedPlates:true},v8ForceSurge(){v8SurgePhase='idle';v8SurgeTimer=0;v8SurgeValue=0;},v8SkipCountdown(){if(pauseReason==='start'){v8StartStep=0;paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');}},get progress(){return progress},get state(){return{running,paused,pauseReason,muted,dragSteer,dragThrottle,flickSteer,flickThrottle,steer,recoveryTimer,nearMissStreak,gapState:lastGapWarnLevel,distance,speed,gap,gapRate,policeTarget:effectivePolice(),policeBase:mission?mission.police:24,
+window.__owoTa={scene,renderer,player,police,traffic,coins,start,applyVersion,applyDistrict,showMissions,completeMission,pauseGame,resumeGame,togglePause,toggleMute,effectivePolice,V7_TUNE,V8_TUNE,v8Sound,MISSIONS,DISTRICTS,get v8Perf(){return v8PerfStats},v9:{autoDrive:true,cruise:V8_TUNE.cruise,topSpeed:V8_TUNE.topSpeed},v10:{allMissionsOpen:true,bigThumbControls:true},v11:{vehicles:true,characters:true,camera:'low-close'},v11:{routeBoardUi:true,glassRemoved:true,paintedPlates:true},v12:{thumbArcControls:true,analogTouchSteer:true,brakeMin96:true},v8ForceSurge(){v8SurgePhase='idle';v8SurgeTimer=0;v8SurgeValue=0;},v8SkipCountdown(){if(pauseReason==='start'){v8StartStep=0;paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');}},get progress(){return progress},get state(){return{running,paused,pauseReason,muted,touchSteer,dragSteer,dragThrottle,flickSteer,flickThrottle,steer,recoveryTimer,nearMissStreak,gapState:lastGapWarnLevel,distance,speed,gap,gapRate,policeTarget:effectivePolice(),policeBase:mission?mission.police:24,
  v8:{score:v8Score,coinCombo:v8CoinCombo,surgePhase:v8SurgePhase,surgeValue:v8SurgeValue,startStep:v8StartStep,latVel:v8LatVel,lastEvent:v8LastEvent,eventCounts:{...v8EventCounts},lastSound:v8LastSound,behaviours:traffic.map(c=>c.userData.v8Behaviour||null)},renderCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,pixelRatio:renderer.getPixelRatio(),hudWrites,frames:frameCount,version,mission:mission?.id||null,district:currentDistrict,coinsCollected,nearMiss,crashes,timeLeft,checkpoints:[...checkpointsHit],gapMilestones:[...gapMilestones]}},setState(patch){if(patch.score!==undefined)v8Score=patch.score;if(patch.speed!==undefined)speed=patch.speed;if(patch.recoveryTimer!==undefined)recoveryTimer=patch.recoveryTimer;if(patch.distance!==undefined)distance=patch.distance;if(patch.coinsCollected!==undefined)coinsCollected=patch.coinsCollected;if(patch.nearMiss!==undefined)nearMiss=patch.nearMiss;if(patch.gap!==undefined)gap=patch.gap;if(patch.timeLeft!==undefined)timeLeft=patch.timeLeft;updateObjective();checkMission();}};
 </script></body></html>

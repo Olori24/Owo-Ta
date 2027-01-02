@@ -133,3 +133,12 @@ Bolaji feedback: graphics and buttons still need improvement, remove AI slop, an
 - Preserved: all five missions open, Mission 2 plays, auto drive, radio auto-pause with honest stream states.
 - Verified headless smoke-v11 55 of 55 hard checks, desktop and mobile 390 and 360, zero console errors beyond sandbox radio network, slop counts glass 0 and emoji icons 0.
 - Not tested yet: phone frame rate, real thumb feel, radio audible on a real phone, police fairness in human hands.
+
+## v12 slick bottom thumb controls (preview only)
+
+Bolaji feedback: make the control bottom thumbside and slick, no AI slop. Production stays v5 until separate exact approval to merge and deploy.
+
+- Left thumb steering bottom-left, right thumb BOOST bottom-right, BRAKE directly above BOOST. Chamfered painted route-board plates on a thumb arc, route stripe, hard shadow, drawn SVG icons, word labels. No glass, gradients, pills or emoji.
+- Every control at least 96 by 96 px on 390 and 360 phones, BRAKE included. Analog steering from thumb position, instant pointer response, multi-touch, reduced motion drops press travel.
+- Verified smoke-v12 55 of 55 hard checks, Mission 2, billboards, radio auto-pause, multi-touch LEFT plus BOOST steering left, brake, pause, retry, zero console errors beyond sandbox radio network.
+- Not tested yet: real thumb feel and frame rate on a phone, radio audible on phone network.
