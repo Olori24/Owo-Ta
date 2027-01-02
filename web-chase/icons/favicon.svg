@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Owo Ta Lagos Chase"><title>Owo Ta Lagos Chase</title><clipPath id="c"><rect width="512" height="512" rx="104"/></clipPath><rect width="512" height="512" rx="104" fill="#0a2117"/><rect x="26" y="26" width="460" height="460" rx="84" fill="none" stroke="#e3b959" stroke-width="7"/>
+    
+    <g clip-path="url(#c)">
+      <polygon points="150,512 362,512 288,322 224,322" fill="#04120d"/>
+      <polygon points="150,512 168,512 232,322 224,322" fill="#f6f0df"/>
+      <polygon points="344,512 362,512 288,322 280,322" fill="#f6f0df"/>
+      <polygon points="249,512 263,512 260,452 252,452" fill="#ffc928"/>
+      <polygon points="251,430 261,430 259,392 253,392" fill="#ffc928"/>
+      <polygon points="252,374 260,374 258,348 254,348" fill="#ffc928"/>
+    </g>
+    <g>
+      <rect x="150" y="46" width="212" height="50" rx="25" fill="#04120d" stroke="#f6f0df" stroke-width="5"/>
+      <path d="M175 58 h66 v26 h-66 a13 13 0 0 1 0-26z" fill="#e5484d"/>
+      <path d="M271 58 h66 a13 13 0 0 1 0 26 h-66z" fill="#2e6bff"/>
+      <circle cx="196" cy="71" r="6" fill="#f6f0df"/>
+      <circle cx="316" cy="71" r="6" fill="#f6f0df"/>
+    </g>
+    <g stroke-linecap="round">
+      <path d="M118 168 a150 150 0 0 1 44-52" fill="none" stroke="#e3b959" stroke-width="10"/>
+      <path d="M394 168 a150 150 0 0 0-44-52" fill="none" stroke="#e3b959" stroke-width="10"/>
+    </g>
+    <g>
+      <circle cx="256" cy="242" r="122" fill="none" stroke="#f6f0df" stroke-width="38"/>
+      <circle cx="256" cy="242" r="99" fill="none" stroke="#e3b959" stroke-width="6"/>
+      <rect x="150" y="228" width="212" height="28" rx="12" fill="#f6f0df"/>
+      <rect x="242" y="242" width="28" height="104" rx="12" fill="#f6f0df"/>
+      <circle cx="256" cy="242" r="50" fill="#ffc928" stroke="#04120d" stroke-width="7"/>
+      <text x="256" y="258" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="40" font-weight="900" letter-spacing="1" fill="#04120d">OT</text>
+    </g></svg>
