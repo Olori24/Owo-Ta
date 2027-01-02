@@ -1,7 +1,7 @@
 /* Owo Ta Lagos Chase service worker, v15.
    Precaches the app shell so the installed game opens offline.
    The NSOS Radio stream is never cached: live audio always goes to network. */
-const CACHE = 'owo-ta-v15';
+const CACHE = 'owo-ta-v16';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/maskable.svg', './icons/favicon.svg', './icons/og.svg',
