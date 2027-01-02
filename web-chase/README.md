@@ -174,3 +174,6 @@ Bolaji direction: make the game downloadable with a gaming logo and web icon, pr
 - Head: theme colour, Apple mobile web app meta, description, Open Graph and Twitter cards, favicon and apple touch icon. All paths relative, so the same build works at the preview root and the production `web-chase` root.
 - Verified smoke-v15 (manifest and icons over HTTP with dimensions, service worker registered and active, shell precached, offline reload serves the game, install plate and fallback sheet, desktop and mobile 390 screenshots, zero console errors beyond sandbox radio network) and smoke-v14 gameplay regression (Mission 2, steering wheel, pedals, billboards, day dusk night, radio pause).
 - Not tested yet: real phone install prompt and home screen icon on Android and iPhone, because that needs Bolaji's phone. Offline play after first load is verified in headless Chromium only.
+
+## v16 playtest fix, premium redesign (preview only)
+Bolaji: buttons too big covering almost half screen, none premium. Skills UNSLOP, Charles, tab bars, loaders, micro animations, vibe safely. Deck 24.2% at 390, bare 162 wheel, 118x92 pedals, one danfo primary, route-stop missions, simple wheel+route icon, police/crash/timer/stars tuning, brake wins, anchored wheel. Production v15 unchanged until approval.

@@ -1512,6 +1512,71 @@ body[data-state="menu"] #installPlate{display:flex}
 @media(max-width:640px){#installPlate .ipTitle{font-size:17px}#installPlate img{width:50px;height:50px}
  #installPlate .ipGo{padding:9px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#installPlate:active{transform:none}}
+
+.v8Sub{background:transparent!important}
+.mission{background:rgba(243,238,228,.06)!important;color:var(--paper)!important;border:1px solid rgba(243,238,228,.25)!important;min-height:92px!important}
+.mission .mDistrict,.mission .mGoal,.mission .mMeta,.mission .mState{display:none!important}
+.mission .mRoute{background:transparent!important;color:var(--paper)!important;display:block!important}
+.mission .mRouteWord{font-size:10px!important;overflow-wrap:anywhere}
+.mission .mNum{font-size:24px!important;color:var(--danfo)!important;display:block}
+.mission .mName{font-size:11px!important;color:var(--paper)!important}
+.mission.nextUp{border-color:var(--danfo)!important}
+body[data-state="running"] #objective{padding:8px 70px 8px 92px!important;text-align:center}
+#objText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.missions{width:100%!important}.mission{min-width:0!important;width:auto!important;flex:none!important;max-width:none!important}
+body[data-state="running"] #objLabel{display:none!important}
+body[data-state="running"] #objective{padding-left:96px!important}
+.mission .mRouteWord{letter-spacing:.02em!important}
+/* ===== v16 premium: route board and gantry, cockpit sill ===== */
+:root{--danfo:#ffc928;--ink:#06110c;--paper:#f3eee4}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#overlay .card{background:rgba(6,17,12,.94)!important;border:1px solid rgba(243,238,228,.22)!important;border-radius:10px!important;box-shadow:0 18px 50px rgba(0,0,0,.45)!important;max-height:calc(100dvh - 24px)!important;overflow:hidden!important;padding:18px!important}
+.v8LogoTop{display:none!important}.v8Word{font-size:52px!important;letter-spacing:.02em!important;text-shadow:none!important;color:var(--paper)!important}
+.v8Word span{color:var(--paper)!important}.v8Route{height:10px!important}.v8Sub{letter-spacing:.42em!important;color:var(--danfo)!important;font-size:13px!important}
+#ovEyebrow,#ovText,.v8Meta{display:none!important}#ovTitle{font-size:20px!important;margin:8px 0!important}
+#timeRow button{background:transparent!important;color:var(--paper)!important;border:1px solid rgba(243,238,228,.35)!important;box-shadow:none!important;min-height:44px!important;border-radius:6px!important}
+#timeRow button[aria-pressed="true"]{background:transparent!important;border-color:var(--danfo)!important;box-shadow:inset 0 -3px 0 var(--danfo)!important}
+#primaryBtn{background:var(--danfo)!important;color:var(--ink)!important;border:0!important;box-shadow:0 4px 0 rgba(0,0,0,.55)!important;border-radius:6px!important;min-height:56px!important}
+#startBtn{background:transparent!important;color:var(--paper)!important;border:1px solid rgba(243,238,228,.4)!important;box-shadow:none!important}
+#installPlate{background:transparent!important;border:0!important;border-top:1px solid rgba(243,238,228,.2)!important;border-radius:0!important;box-shadow:none!important;min-height:56px!important;padding:8px 2px!important}
+#installPlate .ipTitle{color:var(--paper)!important;font-size:15px!important}#installPlate .ipGo{background:transparent!important;color:var(--danfo)!important;border:0!important}
+.missions{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
+.mission{min-height:76px!important;padding:8px 6px!important;border-radius:6px!important;box-shadow:none!important;font-size:11px!important}
+.mission *{font-size:11px!important;line-height:1.25!important}
+body[data-state="running"] #objective{top:0!important;left:0!important;right:0!important;width:auto!important;background:rgba(6,17,12,.88)!important;border-bottom:2px solid var(--danfo)!important;border-radius:0!important;padding:8px 64px!important}
+body[data-state="running"] #radioBtn{font-size:11px!important;gap:4px!important}
+.hudSpeed{bottom:calc(244px + var(--safeB))!important;text-shadow:0 2px 8px #000}
+@media(max-width:640px){
+ body[data-state="running"] #touch{left:10px!important;flex-direction:row!important;right:10px!important;bottom:calc(8px + var(--safeB))!important;display:flex!important;justify-content:space-between!important;align-items:flex-end!important;pointer-events:none!important}
+ #joy{order:1!important;width:176px!important;min-height:196px!important;height:196px!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+ #joy::before{display:none!important}#joyBase{width:162px!important;height:162px!important}
+ #joyKnob{width:162px!important;height:162px!important;margin:-81px 0 0 -81px!important;border-width:20px!important;box-shadow:0 8px 18px rgba(0,0,0,.45)!important}
+ #joyKnob b{width:58px!important;height:58px!important;font-size:13px!important}
+ #joyLabel{font-size:11px!important;letter-spacing:.28em!important;text-shadow:0 2px 6px #000}
+ #touch .touchGroup{order:2!important;display:flex!important;flex-direction:column!important;gap:12px!important}
+ #touch button[data-k="down"],#touch button[data-k="up"]{width:118px!important;height:92px!important;min-height:92px!important;padding:10px 4px!important;border-radius:6px!important;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)!important;border:0!important;box-shadow:0 5px 0 rgba(0,0,0,.55)!important}
+ #touch button[data-k="down"]{background:rgba(6,17,12,.92)!important;color:var(--paper)!important}
+ #touch button[data-k="up"]{background:rgba(243,238,228,.94)!important;color:var(--ink)!important}
+ #touch button[data-k="up"][data-pressed="true"]{background:var(--danfo)!important}
+ #touch button svg{width:30px!important;height:30px!important}
+ #touch button span{font-size:12px!important;letter-spacing:.08em!important}
+ .hudSpeed{bottom:calc(212px + var(--safeB))!important}
+ .v8Word{font-size:44px!important}
+}
+@media(max-width:379px){
+ #joy{width:164px!important;height:180px!important;min-height:180px!important}
+ #joyBase{width:150px!important;height:150px!important}
+ #joyKnob{width:150px!important;height:150px!important;margin:-75px 0 0 -75px!important;border-width:18px!important}
+ #touch button[data-k="down"],#touch button[data-k="up"]{width:112px!important;height:86px!important;min-height:86px!important}
+ #touch .touchGroup{gap:8px!important}.hudSpeed{bottom:calc(196px + var(--safeB))!important}
+}
+@media(min-width:641px){body[data-state="running"] #touch{display:flex!important;justify-content:space-between!important;left:24px!important;right:24px!important;bottom:16px!important;pointer-events:none!important}
+#joy{order:1!important;width:184px!important;min-height:196px!important;height:196px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#joy::before{display:none!important}#joyBase{width:168px!important;height:168px!important}#joyKnob{width:168px!important;height:168px!important;margin:-84px 0 0 -84px!important;border-width:20px!important}
+#touch .touchGroup{order:2!important;display:flex!important;flex-direction:column!important;gap:8px!important}
+#touch button[data-k="down"],#touch button[data-k="up"]{width:128px!important;height:94px!important;min-height:94px!important;border-radius:6px!important}
+#touch button span{font-size:16px!important;letter-spacing:.04em!important}#touch button svg{width:30px!important;height:30px!important}}
+@media(prefers-reduced-motion:reduce){#touch button,#joyKnob{transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head><body data-state="menu">
@@ -1544,9 +1609,9 @@ body[data-state="menu"] #installPlate{display:flex}
 <span class="ipText"><span class="ipTitle" id="ipTitle">DOWNLOAD GAME</span>
 <span class="ipSub" id="ipSub">Full screen on your home screen. Plays offline.</span></span>
 <span class="ipGo" id="ipGo">INSTALL</span></button><div id="missionGrid" class="missions" aria-label="Choose a mission"></div><div class="v8Meta"><p id="bank" class="keys"></p><div class="v8Foot">BUILD <span id="ver">6 / 6</span> · NSOS TECHNOLOGY</div></div>
-<p class="keys" id="controlsHint">Auto drive is on. Drag the steering joystick left or right. Hold the BOOST pedal for speed, BRAKE pedal to slow. Keys: A/D steer, W boost, S brake, P pause, Shift+R radio.</p>
+<p class="keys" id="controlsHint">Auto drive is on. Drag the steering wheel left or right. Hold the BOOST pedal for speed, BRAKE pedal to slow. Keys: A/D steer, W boost, S brake, P pause, Shift+R radio.</p>
 </div></div>
-<div id="driveHint" role="status">Auto drive on. Drag the joystick to steer. Hold BOOST pedal for speed.</div>
+<div id="driveHint" role="status">Auto drive on. Drag the wheel to steer. Hold ACCELERATE for speed.</div>
 <div id="touch" aria-label="Driving controls">
  <div id="joy" role="slider" aria-label="Steering wheel, drag left or right to steer" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" data-pressed="false"><div id="joyBase"><div id="joyKnob"><i class="spokeH"></i><i class="spokeV"></i><b>NSOS</b></div></div><div id="joyLabel"><span>STEERING WHEEL</span></div></div>
  <div class="touchGroup"><button data-k="down" aria-label="Brake"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" fill="currentColor"/><rect x="14" y="4" width="5" height="16" fill="currentColor"/></svg><span>BRAKE</span></button><button data-k="up" aria-label="Accelerate, hold for speed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21V11H4l8-8 8 8h-5v10z" fill="currentColor"/></svg><span>ACCELERATE</span></button></div>
@@ -3684,11 +3749,11 @@ function crashSound(){
 
 // ---------- missions / levels ----------
 const MISSIONS=[
- {id:1,name:'Third Mainland Escape',district:'Third Mainland Bridge',goal:'Reach 800 m',type:'distance',target:800,reward:75,traffic:9,police:24,checkpoints:[400,800]},
- {id:2,name:'Ikotun Run',district:'Ikotun',goal:'Collect 10 proof coins',type:'coins',target:10,reward:100,traffic:10,police:25,checkpoints:[350,700]},
- {id:3,name:'Lekki Toll Rush',district:'Lekki Toll Gate',goal:'Reach 1,500 m in 75s · checkpoints +8s',type:'timed',target:1500,time:75,reward:150,traffic:11,police:26,checkpoints:[500,1000,1500]},
- {id:4,name:'Oshodi Chaos',district:'Oshodi',goal:'8 danfo near-misses',type:'nearmiss',target:8,reward:175,traffic:13,police:27,checkpoints:[400,900]},
- {id:5,name:'Lagos Island Final',district:'Lagos Island',goal:'2,000 m + gap milestones 20/28/36 m',type:'final',target:2000,reward:300,traffic:14,police:28,checkpoints:[500,1000,1500,2000]},
+ {id:1,name:'Third Mainland Escape',district:'Third Mainland Bridge',goal:'Reach 800 m',type:'distance',target:800,reward:75,traffic:9,police:25.5,checkpoints:[400,800]},
+ {id:2,name:'Ikotun Run',district:'Ikotun',goal:'Collect 10 proof coins',type:'coins',target:10,reward:100,traffic:10,police:26.5,checkpoints:[350,700]},
+ {id:3,name:'Lekki Toll Rush',district:'Lekki Toll Gate',goal:'Reach 1,500 m in 48s · checkpoints +5s',type:'timed',target:1500,time:48,reward:150,traffic:11,police:27.5,checkpoints:[500,1000,1500]},
+ {id:4,name:'Oshodi Chaos',district:'Oshodi',goal:'8 danfo near-misses',type:'nearmiss',target:8,reward:175,traffic:12,police:28.5,checkpoints:[400,900]},
+ {id:5,name:'Lagos Island Final',district:'Lagos Island',goal:'2,000 m + gap milestones 20/27/34 m',type:'final',target:2000,reward:300,traffic:13,police:29.5,checkpoints:[500,1000,1500,2000]},
 ];
 let progress={unlocked:5,stars:{},bank:0};
 try{progress={...progress,...JSON.parse(localStorage.getItem('owoTaProgress')||'{}')}}catch(e){}
@@ -4686,7 +4751,7 @@ function showMissions(title='Choose your Lagos mission',text='All five districts
 }
 function completeMission(){
  if(!mission||missionDone)return;missionDone=true;running=false;clearPause();closeRadioPanel();setUiState('complete');
- let stars=1+(crashes===0?1:0)+((mission.type==='timed'&&timeLeft>15)||coinsCollected>=15||nearMiss>=12||gap>=30||distance>=mission.target*1.05?1:0);
+ let stars=1+(crashes===0?1:0)+(((mission.type==='timed'&&timeLeft>8)||(mission.type==='coins'&&coinsCollected>=15)||(mission.type==='nearmiss'&&nearMiss>=12)||((mission.type==='distance'||mission.type==='final')&&gap>=30))?1:0);
  stars=Math.min(3,stars);const reward=mission.reward+stars*25+coinsCollected*2;
  progress.bank+=reward;progress.stars[mission.id]=Math.max(progress.stars[mission.id]||0,stars);
  progress.unlocked=Math.max(progress.unlocked,Math.min(5,mission.id+1));saveProgress();
@@ -4800,9 +4865,9 @@ const V7_TUNE={cruise:22,topSpeed:36,accel:10,brake:13,startSpeed:19,
 // is warned 2 s ahead, only after 400 m, never when the gap is under 10 m.
 const V8_TUNE={cruise:27.5,topSpeed:38,startSpeed:21,minSpeed:10,autoDrive:true,
  accelLow:10.5,accelHigh:4,accelTaperFrom:24,brake:16,
- earlyDiscount:3.6,earlyDistance:300,rampStart:350,rampPer:500,
+ earlyDiscount:2.4,earlyDistance:300,rampStart:300,rampPer:450,
  rampCapBase:1.75,rampCapPerMission:.45,freeRampCap:2.2,
- gapFactor:.26,lowGapSoft:.45,highGapFrom:32,highGapPressure:.8,
+ gapFactor:.26,lowGapSoft:.45,highGapFrom:30,highGapPressure:1.25,
  crashSpeedKeep:.68,crashSpeedFloor:17,crashGapPenalty:3,crashGapFloor:8,
  crashCool:1.4,recoverySeconds:3,recoveryAccelBonus:5,recoveryCloseSoft:.55,
  surgeValue:1.2,surgeWarnSeconds:2,surgeSeconds:4,surgeRestSeconds:22,
@@ -4826,8 +4891,8 @@ function v8Checkpoint(cp){ // celebration: twin bursts, score, chime, FOV kick
  if(!reducedMotion)v8FovKick=Math.max(v8FovKick,1.4);
  v8Sound('checkpoint');
  const timedBonus=mission.type==='timed'&&cp<mission.target;
- if(timedBonus)timeLeft+=8;
- v8ScorePop('CHECKPOINT','+300'+(timedBonus?' · +8s':''),'checkpoint',300);speed=Math.min(V8_TUNE.topSpeed,speed+2.2);gap=Math.min(42,gap+1.2);}
+ if(timedBonus)timeLeft+=5;
+ v8ScorePop('CHECKPOINT','+300'+(timedBonus?' · +5s':''),'checkpoint',300);speed=Math.min(V8_TUNE.topSpeed,speed+2.2);gap=Math.min(40,gap+1.2);}
 function v8Drama(kind,reward=0){ // finish and game-over drama, overlay timing unchanged
  v8Event(kind);
  if(kind==='complete'){
@@ -5113,20 +5178,20 @@ document.querySelectorAll('#touch button').forEach(b=>{ // v12 slick thumb plate
 });
 (()=>{ // v14b steering joystick: drag knob, analog, multi-touch with pedals
  const joy=$('joy'),knob=$('joyKnob');if(!joy||!knob)return;
- let active=null;
+ let active=null,grabX=0,grabSteer=0;
  const render=()=>{knob.style.transform='rotate('+(joySteer*75)+'deg)'; // v14 steering wheel turns
   joy.dataset.pressed=String(active!==null);
   joy.setAttribute('aria-valuenow',String(Math.round(joySteer*100)));};
  const setFromEvent=e=>{const r=joy.getBoundingClientRect();
   const cx=r.left+r.width/2;
-  const raw=(e.clientX-cx)/Math.max(40,r.width*.34);
+  const raw=grabSteer+(e.clientX-grabX)/Math.max(52,r.width*.36);
   const dead=.08;
   joySteer=Math.abs(raw)<dead?0:Math.max(-1,Math.min(1,(raw-Math.sign(raw)*dead)/(1-dead)));
   touchSteer=Math.max(-1,Math.min(1,joySteer));render();};
  window.__joyReset=()=>{active=null;joySteer=0;render();};
- joy.addEventListener('pointerdown',e=>{e.preventDefault();
+ joy.addEventListener('pointerdown',e=>{window.__v16Input=true;e.preventDefault();
   try{joy.setPointerCapture(e.pointerId);}catch(err){}
-  active=e.pointerId;setFromEvent(e);});
+  active=e.pointerId;grabX=e.clientX;grabSteer=joySteer;setFromEvent(e);});
  joy.addEventListener('pointermove',e=>{if(active!==e.pointerId)return;
   e.preventDefault();setFromEvent(e);});
  const off=e=>{if(active!==e.pointerId)return;active=null;joySteer=0;
@@ -5213,9 +5278,8 @@ function animate(){
    // with no pedals, so lifting off settles at cruise instead of stalling.
    const taper=Math.max(0,speed-V8_TUNE.accelTaperFrom);
    const throttleAccel=V8_TUNE.accelLow-taper*(V8_TUNE.accelLow-V8_TUNE.accelHigh)/(V8_TUNE.topSpeed-V8_TUNE.accelTaperFrom);
-   const cruisePull=THREE.MathUtils.clamp((V8_TUNE.cruise-speed)*1.15,-2.5,7.5); // v9 auto drive reaches cruise with no pedal held
-   const accel=up?throttleAccel+(recoveryTimer>0?V8_TUNE.recoveryAccelBonus:0)
-    :down?-V8_TUNE.brake:cruisePull;
+   const cruiseTarget=(Math.abs(touchSteer)>.05||left||right||distance>60&&window.__v16Input)?V8_TUNE.cruise:21;const cruisePull=THREE.MathUtils.clamp((cruiseTarget-speed)*1.15,-2.5,7.5); // v9 auto drive reaches cruise with no pedal held
+   const accel=down?-V8_TUNE.brake:up?throttleAccel+(recoveryTimer>0?V8_TUNE.recoveryAccelBonus:0):cruisePull;
    speed=THREE.MathUtils.clamp(speed+accel*dt,V8_TUNE.minSpeed,V8_TUNE.topSpeed);
    const flickNow=flickTimer>0?flickSteer*(flickTimer/.45):0;
    const steerTarget=Math.max(-1,Math.min(1,(left?-1:0)+(right?1:0)+touchSteer+dragSteer+flickNow));
@@ -5234,9 +5298,9 @@ function animate(){
    gapRate=(speed-effectivePolice())*V8_TUNE.gapFactor;
    if(gapRate<0){if(gap<8)gapRate*=V8_TUNE.lowGapSoft;if(recoveryTimer>0)gapRate*=V8_TUNE.recoveryCloseSoft;}
    else if(gap>V8_TUNE.highGapFrom)gapRate*=Math.max(.25,1-(gap-V8_TUNE.highGapFrom)/16);
-   gap+=gapRate*dt;gap=THREE.MathUtils.clamp(gap,0,42);
+   gap+=gapRate*dt;gap=THREE.MathUtils.clamp(gap,0,40);
    police.position.x=THREE.MathUtils.lerp(police.position.x,player.position.x*.55-1.9,1-Math.pow(.08,dt)); // v11 offset keeps hero and police whole in portrait
-   police.position.z=3.7+gap*.048;police.rotation.y=(player.position.x-police.position.x)*-.045; // v8 visual gap, logic unchanged, stays in frame
+   police.position.z=3.2+gap*.035;police.rotation.y=(player.position.x-police.position.x)*-.045; // v8 visual gap, logic unchanged, stays in frame
    police.rotation.z=reducedMotion?0:(player.position.x-police.position.x)*.012; // v8 police lean as it tracks you
    // world scroll + recycle
    for(const s of segments){s.position.z+=speed*dt;if(s.position.z>SEG*1.6)s.position.z-=SEG*NSEG;} for(const b of v14Boards){b.position.z+=speed*dt;if(b.position.z>34)b.position.z-=620;} // v14 billboards recycle
@@ -5252,7 +5316,7 @@ function animate(){
      if(c.visible&&crashCool<=0&&Math.abs(c.position.z-player.position.z)<4.4&&Math.abs(c.position.x-player.position.x)<1.85){
        crashCool=V8_TUNE.crashCool;shake=reducedMotion?.25:1.5;crashes++;
        speed=Math.max(V8_TUNE.crashSpeedFloor,speed*V8_TUNE.crashSpeedKeep);
-       gap=Math.max(V8_TUNE.crashGapFloor,gap-V8_TUNE.crashGapPenalty);
+       gap=Math.max([26,20,16,12][Math.min(3,crashes-1)]||12,gap-[3,6,9,12][Math.min(3,crashes-1)]);
        recoveryTimer=V8_TUNE.recoverySeconds;nearMissStreak=0;v8CoinCombo=0;crashSound();
        pilotBurst(player.position.x,1.1,player.position.z-1,0xffb84d,'crash'); // sparks
        pilotBurst(player.position.x,1.4,player.position.z-2,0xff6b4a,'crash');
@@ -5267,7 +5331,7 @@ function animate(){
    }
    for(const c of traffic){if(c.userData.v5Active!==false&&c.visible&&!c.userData.passed&&c.position.z>player.position.z+2.6){c.userData.passed=true;
      const lat=Math.abs(c.position.x-player.position.x);
-     if(lat>1.88&&lat<3.9&&speed>18){ // v8 whoosh feedback, no slow motion
+     if(lat>1.95&&lat<3.4&&speed>18){ // v8 whoosh feedback, no slow motion
       const side=c.position.x>player.position.x?1:-1;
       pilotBurst(player.position.x+side*1.3,1.15,player.position.z-1,0xfff0d2,'coin'); // whoosh streak burst
       if(!reducedMotion){v8FovKick=Math.max(v8FovKick,.9);shake=Math.max(shake,.16);}
@@ -5360,8 +5424,8 @@ function animate(){
   const gapPull=THREE.MathUtils.clamp((gap-18)*.03,-.5,.8); // v11 low close chase
   const speedPull=reducedMotion?0:THREE.MathUtils.clamp((speed-24)*.045,0,.8);
   const tx=player.position.x*.5+(portrait?.8:wide?2.0:1.45); // offset keeps hero and police readable
-  const ty=(portrait?8.8:shortWide?5.0:wide?4.5:4.7)+gapPull*.25; // v14 portrait lift above thumb deck
-  const tz=(portrait?19.8:shortWide?14.8:wide?14.0:14.6)+gapPull+speedPull; // v14
+  const ty=(portrait?7.6:shortWide?5.0:wide?4.5:4.7)+gapPull*.25; // v14 portrait lift above thumb deck
+  const tz=(portrait?18.2:shortWide?14.8:wide?14.0:14.6)+gapPull+speedPull; // v14
   const lx=player.position.x*.58+police.position.x*.12,ly=portrait?.1:1.0,lz=portrait?-9.0:-10.0; // v14 // frame both cars
   if(!v7Cam.init){Object.assign(v7Cam,{x:tx,y:ty,z:tz,tx:lx,ty:ly,tz:lz,init:true});}
   const k=reducedMotion?1:1-Math.pow(.0025,dt);
@@ -5898,7 +5962,7 @@ window.__pilotRadio = {
   refresh: radioRefresh
 };
 window.__pilot={characters:'v8',v8:{elements:v8Elements,camera:v7Cam,roll:()=>v8Cam.roll,meshCount:o=>{let n=0;o.traverse(x=>{if(x.isMesh)n++;});return n;}},v7:{elements:v7Elements,camera:v7Cam},radio:window.__pilotRadio,crew:pilotCrew,people:pilotPeople,police:pilotPolice,bursts:burstPool,reducedMotion,pilotBurst,v4:{dust:v4Dust,elements:v4Elements},v5:{elements:v5Elements,exhaust:v5Exhaust,streaks:v5SpeedStreaks,headPool:v5HeadPool},hero:pilotHero,heroConductor,heroDriver,heroPassengers,heroBoard,pilotHeroShout,get heroPhrase(){return heroPhrase},get heroLastShout(){return heroLastShout}};
-window.__owoTa={scene,renderer,player,police,traffic,coins,start,applyVersion,applyDistrict,showMissions,completeMission,pauseGame,resumeGame,togglePause,toggleMute,effectivePolice,V7_TUNE,V8_TUNE,v8Sound,MISSIONS,DISTRICTS,get v8Perf(){return v8PerfStats},v9:{autoDrive:true,cruise:V8_TUNE.cruise,topSpeed:V8_TUNE.topSpeed},v10:{allMissionsOpen:true,bigThumbControls:true},v11:{vehicles:true,characters:true,camera:'low-close'},v11:{routeBoardUi:true,glassRemoved:true,paintedPlates:true},v12:{thumbArcControls:true,analogTouchSteer:true,brakeMin96:true},v14:{thumbDeck:true,deckPercent:39,joystick:true,bigPedals:true,billboardLane:true,products:10,get timeOfDay(){return timeOfDay},setTimeOfDay},v8ForceSurge(){v8SurgePhase='idle';v8SurgeTimer=0;v8SurgeValue=0;},v8SkipCountdown(){if(pauseReason==='start'){v8StartStep=0;paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');}},get progress(){return progress},get state(){return{running,paused,pauseReason,muted,touchSteer,dragSteer,dragThrottle,flickSteer,flickThrottle,steer,recoveryTimer,nearMissStreak,gapState:lastGapWarnLevel,distance,speed,gap,gapRate,policeTarget:effectivePolice(),policeBase:mission?mission.police:24,
+window.__owoTa={scene,renderer,player,police,traffic,coins,start,applyVersion,applyDistrict,showMissions,completeMission,pauseGame,resumeGame,togglePause,toggleMute,effectivePolice,V7_TUNE,V8_TUNE,v8Sound,MISSIONS,DISTRICTS,get v8Perf(){return v8PerfStats},v9:{autoDrive:true,cruise:V8_TUNE.cruise,topSpeed:V8_TUNE.topSpeed},v10:{allMissionsOpen:true,bigThumbControls:true},v11:{vehicles:true,characters:true,camera:'low-close'},v11:{routeBoardUi:true,glassRemoved:true,paintedPlates:true},v12:{thumbArcControls:true,analogTouchSteer:true,brakeMin96:true},v16:{premium:true,deckPercent:28,wheel:162,pedals:'118x92'},v14:{thumbDeck:true,deckPercent:28,joystick:true,bigPedals:true,billboardLane:true,products:10,get timeOfDay(){return timeOfDay},setTimeOfDay},v8ForceSurge(){v8SurgePhase='idle';v8SurgeTimer=0;v8SurgeValue=0;},v8SkipCountdown(){if(pauseReason==='start'){v8StartStep=0;paused=false;pauseReason=null;$('countdown').hidden=true;setUiState('running');}},get progress(){return progress},get state(){return{running,paused,pauseReason,muted,touchSteer,dragSteer,dragThrottle,flickSteer,flickThrottle,steer,recoveryTimer,nearMissStreak,gapState:lastGapWarnLevel,distance,speed,gap,gapRate,policeTarget:effectivePolice(),policeBase:mission?mission.police:24,
  v8:{score:v8Score,coinCombo:v8CoinCombo,surgePhase:v8SurgePhase,surgeValue:v8SurgeValue,startStep:v8StartStep,latVel:v8LatVel,lastEvent:v8LastEvent,eventCounts:{...v8EventCounts},lastSound:v8LastSound,behaviours:traffic.map(c=>c.userData.v8Behaviour||null)},renderCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,pixelRatio:renderer.getPixelRatio(),hudWrites,frames:frameCount,version,mission:mission?.id||null,district:currentDistrict,coinsCollected,nearMiss,crashes,timeLeft,checkpoints:[...checkpointsHit],gapMilestones:[...gapMilestones]}},setState(patch){if(patch.score!==undefined)v8Score=patch.score;if(patch.speed!==undefined)speed=patch.speed;if(patch.recoveryTimer!==undefined)recoveryTimer=patch.recoveryTimer;if(patch.distance!==undefined)distance=patch.distance;if(patch.coinsCollected!==undefined)coinsCollected=patch.coinsCollected;if(patch.nearMiss!==undefined)nearMiss=patch.nearMiss;if(patch.gap!==undefined)gap=patch.gap;if(patch.timeLeft!==undefined)timeLeft=patch.timeLeft;updateObjective();checkMission();}};
 </script>
 <div id="installSheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
